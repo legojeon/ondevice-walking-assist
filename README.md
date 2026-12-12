@@ -138,3 +138,12 @@ experiments/device_placement/scripts/fetch_tflite.sh        # 장치 배치 비�
 
 보드만으로는 다시 만들 수 없는 것이 하나 있다. NPU용 Qwen Genie 번들(939 MB)은 x86 워크스테이션에서 QAIRT 2.46으로 만들어야 한다.
 만드는 방법은 `experiments/device_placement/docs/NPU_SLM_HANDOFF.md`에 있고, 설정 파일과 sha256은 넣어 두었다.
+
+## 팀
+
+KAIST AIS.40005 & EE.40016 Introduction to On-device AI (2026 가을학기) 텀 프로젝트, Team 7.
+
+| 이름 | GitHub |
+|---|---|
+| Sungjeh Oh | [@SungJehOh](https://github.com/SungJehOh) |
+| Jaewoo Jeon | [@legojeon](https://github.com/legojeon) |
