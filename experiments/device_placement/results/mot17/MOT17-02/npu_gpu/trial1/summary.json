@@ -1,0 +1,205 @@
+{
+  "aligned_fps": 30.01724313294273,
+  "camera_fps": 30.037241296255818,
+  "config": {
+    "align": {
+      "cam_hfov_deg": 66.0,
+      "cam_vfov_deg": 41.0,
+      "max_tof_skew_ms": 150,
+      "tof_flip_x": false,
+      "tof_flip_y": false,
+      "tof_fov_deg": 60.0,
+      "tof_roi": {
+        "center_x": 0.44,
+        "center_y": 0.32,
+        "height": 1.5,
+        "rotate_ccw_deg": 180,
+        "width": 0.99
+      }
+    },
+    "devices": {
+      "slm": "gpu",
+      "slm_cpu_threads": 4,
+      "tflite_threads": 4,
+      "vision": "npu"
+    },
+    "emergency": {
+      "near_m": 1.5,
+      "sudden_drop_m": 0.5,
+      "tof_near_m": 1.0
+    },
+    "input": {
+      "file": "/home/ubuntu/rubikpi-multimodel-devcmp/data/mot17/MOT17-02.mp4",
+      "fps": 30,
+      "height": 720,
+      "loop": true,
+      "source": "file",
+      "width": 1280
+    },
+    "npu": {
+      "models": {
+        "ffnet": "models/context/ffnet/ffnet.bin",
+        "midas": "models/context/midas/midas.bin",
+        "yolox": "models/context/yolox/yolox.bin"
+      },
+      "perf_burst": true,
+      "use_ffnet": false
+    },
+    "pipeline": {
+      "num_slots": 2,
+      "shared_buffers": true
+    },
+    "radar": {
+      "config": "configs/radar_rig.json",
+      "demo_dir": "/home/ubuntu/mmwave_experiment/radar-camera-fusion",
+      "enabled": true
+    },
+    "run": {
+      "duration_s": 60.0,
+      "out_dir": "results/mot17/MOT17-02/npu_gpu/trial1",
+      "warmup_s": 10
+    },
+    "slm": {
+      "enabled": true,
+      "max_new_tokens": 24,
+      "max_scene_age_s": 3.0,
+      "model": "models/slm/Qwen3-0.6B-Q8_0.gguf",
+      "repeat_s": 3.0
+    },
+    "temporal": {
+      "baseline_s": 0.7
+    },
+    "tflite": {
+      "gpu_cache_dir": "models/tflite/cache",
+      "models": {
+        "ffnet": "models/tflite/ffnet.tflite",
+        "midas": "models/tflite/midas.tflite",
+        "yolox": "models/tflite/yolox.tflite"
+      }
+    },
+    "tof": {
+      "accept_status_6_9": true,
+      "enabled": false,
+      "frequency_hz": 10
+    },
+    "visualization": {
+      "enabled": false,
+      "fps": 5,
+      "port": 8991
+    }
+  },
+  "devices": {
+    "slm": "gpu",
+    "vision": "npu"
+  },
+  "latest_only": {
+    "published": 1803,
+    "replaced": 1762
+  },
+  "measure_seconds": 50.004592139,
+  "metrics": {
+    "alert.slm.camera_to_out_ms": {
+      "max": 2506.507701,
+      "mean": 1676.5411955666666,
+      "n": 30,
+      "p50": 1571.520673,
+      "p95": 2491.639814,
+      "p99": 2506.507701
+    },
+    "frame.camera_to_alignment_ms": {
+      "max": 22.802042,
+      "mean": 16.897003224516997,
+      "n": 1501,
+      "p50": 16.722529,
+      "p95": 19.640796,
+      "p99": 20.824214
+    },
+    "frame.camera_to_models_done_ms": {
+      "max": 21.79154,
+      "mean": 16.078994727514974,
+      "n": 1501,
+      "p50": 15.938424,
+      "p95": 18.742064,
+      "p99": 19.824597
+    },
+    "frame.wait_and_preprocess_ms": {
+      "max": 10.525182,
+      "mean": 4.521515487674883,
+      "n": 1501,
+      "p50": 4.455755,
+      "p95": 7.548933,
+      "p99": 7.957781
+    },
+    "model.midas.exec_ms": {
+      "max": 14.598699,
+      "mean": 5.856699655562952,
+      "n": 1501,
+      "p50": 5.412509,
+      "p95": 11.508392,
+      "p99": 12.442855
+    },
+    "model.midas.preprocess_ms": {
+      "max": 4.655546,
+      "mean": 0.7764276775482999,
+      "n": 1501,
+      "p50": 0.795143,
+      "p95": 1.272166,
+      "p99": 1.825541
+    },
+    "model.yolox.exec_ms": {
+      "max": 13.571998,
+      "mean": 9.494503916722191,
+      "n": 1501,
+      "p50": 9.398951,
+      "p95": 11.702292,
+      "p99": 12.334524
+    },
+    "model.yolox.preprocess_ms": {
+      "max": 8.477301,
+      "mean": 3.8668033710859415,
+      "n": 1501,
+      "p50": 3.692957,
+      "p95": 6.10828,
+      "p99": 7.242582
+    },
+    "slm.camera_to_end_ms": {
+      "max": 2506.507701,
+      "mean": 1592.206865882353,
+      "n": 34,
+      "p50": 1543.515986,
+      "p95": 2440.248272,
+      "p99": 2506.507701
+    },
+    "slm.decode_ms": {
+      "max": 1831.450466,
+      "mean": 949.7070918823529,
+      "n": 34,
+      "p50": 767.075288,
+      "p95": 1818.431149,
+      "p99": 1831.450466
+    },
+    "slm.prefill_ms": {
+      "max": 951.787035,
+      "mean": 556.774279735294,
+      "n": 34,
+      "p50": 539.642901,
+      "p95": 877.810811,
+      "p99": 951.787035
+    },
+    "slm.total_ms": {
+      "max": 2456.454113,
+      "mean": 1518.2886247941178,
+      "n": 34,
+      "p50": 1489.781339,
+      "p95": 2391.694106,
+      "p99": 2456.454113
+    }
+  },
+  "pipeline": {
+    "align_queue_drops": 0,
+    "completed": 1803,
+    "dropped": 0,
+    "offered": 1804
+  },
+  "slm_calls_per_s": 0.6799375526449386
+}

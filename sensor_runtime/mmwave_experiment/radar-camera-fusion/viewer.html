@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rubik Pi 카메라 · 레이더 융합</title>
+<style>
+:root { color-scheme:dark; font:15px system-ui,sans-serif; color:#e7eff9; background:#101720 }
+body { max-width:1220px; padding:1.25rem; margin:auto }
+header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:.5rem }
+h1 { font-size:clamp(1.2rem,4vw,1.8rem); margin:.2rem 0 }
+#calibration { color:#ffc578; font-weight:700 }
+#calibration.good { color:#72e8bf }
+#status { color:#c0d0e4; margin:.65rem 0 }
+canvas { width:100%; display:block; aspect-ratio:16/9; background:#141f2b; border-radius:.4rem }
+table { width:100%; border-collapse:collapse; margin-top:1.1rem; font-variant-numeric:tabular-nums }
+th,td { padding:.45rem .5rem; text-align:left; border-bottom:1px solid #344354 }
+th { color:#b2c8e0; font-size:.87rem }
+.wrap { overflow-x:auto }
+</style>
+</head>
+<body>
+<header><h1>Rubik Pi 카메라 · 레이더 융합</h1><span id="calibration"></span></header>
+<p id="status" role="status">프레임 대기 중</p>
+<canvas id="screen" width="1280" height="720" aria-label="카메라 영상과 탐지 박스"></canvas>
+<div class="wrap">
+<table><thead><tr><th>클래스</th><th>대응</th><th>Track ID</th><th>레이더 거리 m</th><th>카메라 전방 Z m</th><th>속력 m/s</th><th>카메라 XYZ m</th><th>카메라 가속도 XYZ m/s²</th></tr></thead><tbody id="objects"></tbody></table>
+</div>
+<script>
+'use strict';
+const canvas = document.getElementById('screen');
+const context = canvas.getContext('2d');
+const calibration = document.getElementById('calibration');
+const status = document.getElementById('status');
+const objects = document.getElementById('objects');
+const label = { matched:'대응', no_time_match:'시간 대응 없음', no_radar_track:'레이더 추적 대상 없음', no_track_match:'박스 내 track 없음', camera_only:'카메라만' };
+const number = (x, decimals=2) => Number.isFinite(x) ? x.toFixed(decimals) : '—';
+const vector = x => x ? x.map(v => number(v)).join(', ') : '—';
+let lastKey = '';
+let lastFrame = 0;
+function clear() {
+  context.clearRect(0,0,canvas.width,canvas.height);
+  objects.replaceChildren();
+  calibration.textContent = '';
+  lastKey = '';
+}
+function annotate(frame, image) {
+  if (canvas.width !== frame.width || canvas.height !== frame.height) {
+    canvas.width = frame.width;
+    canvas.height = frame.height;
+    canvas.style.aspectRatio = frame.width + '/' + frame.height;
+  }
+  context.drawImage(image, 0, 0);
+  context.lineWidth = Math.max(2, frame.width / 550);
+  context.font = Math.max(16, Math.round(frame.width / 65)) + 'px system-ui, sans-serif';
+  const tagHeight = Math.max(21, Math.round(frame.width / 51));
+  for (const point of frame.projections) {
+    context.beginPath();
+    context.arc(...point.pixel, Math.max(4, frame.width / 210), 0, Math.PI * 2);
+    context.fillStyle = '#6af1d0';
+    context.fill();
+    context.strokeStyle = '#102b29';
+    context.stroke();
+  }
+  const rows = document.createDocumentFragment();
+  for (const detection of frame.detections) {
+    const radar = detection.radar;
+    const [x0,y0,x1,y1] = detection.box;
+    context.strokeStyle = radar ? '#66ecc8' : detection.class_id === 0 ? '#ffc578' : '#91bdfc';
+    context.strokeRect(x0,y0,x1-x0,y1-y0);
+    const tag = detection.label + ' ' + number(detection.score * 100,0) + '% ' +
+       (radar ? '#' + radar.id + ' · radar ' + number(radar.radar_range_m) + ' m · ' + number(radar.speed_mps) + ' m/s'
+              : detection.class_id === 0 ? '· ' + label[detection.association] : '');
+    const w = Math.min(frame.width, context.measureText(tag).width + 12);
+    const x = Math.max(0, Math.min(x0, frame.width-w));
+    const y = Math.max(0,y0-tagHeight);
+    context.fillStyle = '#10202a';
+    context.fillRect(x,y,w,tagHeight);
+    context.fillStyle = context.strokeStyle;
+    context.fillText(tag,x+6,y+tagHeight*.76,w-8);
+    const row = document.createElement('tr');
+    for (const value of [detection.label, label[detection.association], radar?.id ?? '—',
+      number(radar?.radar_range_m), number(radar?.camera_depth_m), number(radar?.speed_mps),
+      vector(radar?.camera_xyz_m), vector(radar?.camera_acceleration_mps2)]) {
+      const cell = document.createElement('td');
+      cell.textContent = String(value);
+      row.append(cell);
+    }
+    rows.append(row);
+  }
+  objects.replaceChildren(rows);
+  calibration.textContent = frame.calibrated ? '보정값 적용' : '보정 전 · 데모';
+  calibration.className = frame.calibrated ? 'good' : '';
+  status.textContent = [frame.mode, frame.radar_status, '레이더 Δt ' + number(frame.radar_skew_ms) + ' ms',
+     '레이더 track ' + (frame.radar_track_count ?? '—') + '개',
+     number(frame.fps,1) + ' FPS', '융합 ' + number(frame.fusion_ms,3) + ' ms'].join(' · ');
+}
+async function update() {
+  try {
+    const response = await fetch('/api/frame', {cache:'no-store', signal:AbortSignal.timeout(1500)});
+    if (!response.ok) throw new Error('HTTP ' + response.status);
+    const frame = await response.json();
+    if (frame.state !== 'ready') {
+      clear();
+      status.textContent = '프레임 대기 중';
+      return;
+    }
+    const key = frame.capture_ns + ':' + frame.frame_id;
+    if (key === lastKey) {
+      if (performance.now() - lastFrame > 1500) {
+        clear();
+        lastKey = key;
+        status.textContent = '새 영상 프레임 없음';
+      }
+      return;
+    }
+    const image = new Image();
+    image.src = 'data:image/jpeg;base64,' + frame.jpeg;
+    await image.decode();
+    annotate(frame, image);
+    lastKey = key;
+    lastFrame = performance.now();
+  } catch (error) {
+    clear();
+    status.textContent = '뷰어 연결 대기 중 · ' + error.message;
+  } finally {
+    setTimeout(update, 70);
+  }
+}
+update();
+</script>
+</body>
+</html>

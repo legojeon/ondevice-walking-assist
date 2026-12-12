@@ -1,0 +1,17 @@
+qnn-context-binary-generator pid:39744
+/prj/qct/webtech_scratch20/mlg_user_admin/qaisw_source_repo/rel/qairt-2.46.0/release/SNPE_SRC/avante-tools/prebuilt/dsp/hexagon-sdk-5.5.5/ipc/fastrpc/rpcmem/src/rpcmem_android.c:38:dummy call to rpcmem_init, rpcmem APIs will be used from libxdsprpc
+   236.2ms [ ERROR ]  <E> [4294967295] has incorrect Value 68, expected >= 73.
+
+   236.2ms [ ERROR ]  <E> QnnBackend_validateOpConfig failed 3110
+
+   236.2ms [ ERROR ]  <E> Failed to validate op node_MatMul_135 with error 0xc26
+
+   108.9ms [ ERROR ] Exception encountered: Validate OpConfig failed: QNN_OP_PACKAGE_ERROR_VALIDATION_FAILURE: Op configuration failed validation
+   108.9ms [ ERROR ] Failed to successfully compose graph
+   108.9ms [ ERROR ] Graph composer failed, no graphs were created
+   236.4ms [ ERROR ] Failed in QnnSystemDlc_composeGraphs() with error code 1002
+   236.4ms [ ERROR ] Received nullptr for graphsInput.
+   236.4ms [ ERROR ] Failed to copy graph infos while composing graphs from dlc.
+   236.4ms [ ERROR ] ComposeGraphs Failed with error = 1
+Graph Compose failure
+/prj/qct/webtech_scratch20/mlg_user_admin/qaisw_source_repo/rel/qairt-2.46.0/release/SNPE_SRC/avante-tools/prebuilt/dsp/hexagon-sdk-5.5.5/ipc/fastrpc/rpcmem/src/rpcmem_android.c:42:dummy call to rpcmem_deinit, rpcmem APIs will be used from libxdsprpc

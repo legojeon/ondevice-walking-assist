@@ -1,0 +1,50 @@
+{
+ "ddrnet23_slim_w8a8": {
+  "sidewalk": 0.07859598459845984,
+  "road": 0.0870066694169417,
+  "sidewalk_of_ground": 0.4746058272179031,
+  "frames_sidewalk_major": 0.06930693069306931
+ },
+ "pidnet_w8a8": {
+  "sidewalk": 0.055698226072607264,
+  "road": 0.20857226347634764,
+  "sidewalk_of_ground": 0.21076218599992197,
+  "frames_sidewalk_major": 0.039603960396039604
+ },
+ "ffnet_40s_w8a8": {
+  "sidewalk": 0.14426567656765676,
+  "road": 0.4066539466446645,
+  "sidewalk_of_ground": 0.26186338349407023,
+  "frames_sidewalk_major": 0.09900990099009901
+ },
+ "ffnet_54s_w8a8": {
+  "sidewalk": 0.05632047579757976,
+  "road": 0.5055830583058306,
+  "sidewalk_of_ground": 0.1002315742460071,
+  "frames_sidewalk_major": 0.0
+ },
+ "ffnet_78s_w8a8": {
+  "sidewalk": 0.0222256600660066,
+  "road": 0.5633044554455445,
+  "sidewalk_of_ground": 0.03795818434819369,
+  "frames_sidewalk_major": 0.019801980198019802
+ },
+ "ffnet_78s_lowres_w8a8": {
+  "sidewalk": 0.0038967959295929592,
+  "road": 0.5442003575357536,
+  "sidewalk_of_ground": 0.0071096810208837085,
+  "frames_sidewalk_major": 0.0
+ },
+ "ffnet_122ns_lowres_w8a8": {
+  "sidewalk": 0.023698776127612762,
+  "road": 0.5736953382838283,
+  "sidewalk_of_ground": 0.039670253783737126,
+  "frames_sidewalk_major": 0.019801980198019802
+ },
+ "segformer_base_w8a8": {
+  "sidewalk": 0.4405442106710671,
+  "road": 0.0007219471947194719,
+  "sidewalk_of_ground": 0.9983639189594524,
+  "frames_sidewalk_major": 0.49504950495049505
+ }
+}

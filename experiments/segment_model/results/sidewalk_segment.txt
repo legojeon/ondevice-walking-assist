@@ -1,0 +1,9 @@
+MOT17-05 30.0-40.0s (frames 300-400), bottom-center ROI, visually judged ground = sidewalk
+DDRNet23-Slim          sidewalk 0.08  road 0.09  sidewalk/ground 0.47  frames with sidewalk>50%: 0.07
+PIDNet-S               sidewalk 0.06  road 0.21  sidewalk/ground 0.21  frames with sidewalk>50%: 0.04
+FFNet-40S              sidewalk 0.14  road 0.41  sidewalk/ground 0.26  frames with sidewalk>50%: 0.10
+FFNet-54S              sidewalk 0.06  road 0.51  sidewalk/ground 0.10  frames with sidewalk>50%: 0.00
+FFNet-78S              sidewalk 0.02  road 0.56  sidewalk/ground 0.04  frames with sidewalk>50%: 0.02
+FFNet-78S-LowRes       sidewalk 0.00  road 0.54  sidewalk/ground 0.01  frames with sidewalk>50%: 0.00
+FFNet-122NS-LowRes     sidewalk 0.02  road 0.57  sidewalk/ground 0.04  frames with sidewalk>50%: 0.02
+SegFormer-B0 (ADE20K)  sidewalk 0.44  road 0.00  sidewalk/ground 1.00  frames with sidewalk>50%: 0.50

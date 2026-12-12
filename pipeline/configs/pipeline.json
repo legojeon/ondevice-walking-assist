@@ -1,0 +1,39 @@
+{
+  "input": {"source": "camera", "file": "", "width": 1280, "height": 720, "fps": 14},
+  "npu": {
+    "perf_burst": true,
+    "use_ffnet": false,
+    "models": {
+      "ffnet": "models/context/ffnet/ffnet.bin",
+      "yolox": "models/context/yolox/yolox.bin",
+      "midas": "models/context/midas/midas.bin"
+    }
+  },
+  "pipeline": {"shared_buffers": true, "num_slots": 2},
+  "tof": {"enabled": true, "frequency_hz": 10, "accept_status_6_9": true},
+  "radar": {
+    "enabled": true,
+    "demo_dir": "../sensor_runtime/mmwave_experiment/radar-camera-fusion",
+    "config": "configs/radar_rig.json"
+  },
+  "align": {
+    "cam_hfov_deg": 66.0,
+    "cam_vfov_deg": 41.0,
+    "tof_fov_deg": 60.0,
+    "tof_roi": {"center_x": 0.44, "center_y": 0.32, "width": 0.99, "height": 1.50, "rotate_ccw_deg": 180},
+    "tof_flip_x": false,
+    "tof_flip_y": false,
+    "max_tof_skew_ms": 150
+  },
+  "temporal": {"baseline_s": 0.7},
+  "emergency": {"near_m": 1.5, "tof_near_m": 1.0, "sudden_drop_m": 0.5},
+  "slm": {
+    "enabled": true,
+    "model": "models/slm/Qwen3-0.6B-Q8_0.gguf",
+    "max_new_tokens": 24,
+    "max_scene_age_s": 3.0,
+    "repeat_s": 3.0
+  },
+  "visualization": {"enabled": false, "port": 8991, "fps": 5},
+  "run": {"duration_s": 0, "warmup_s": 3, "out_dir": "results/run"}
+}

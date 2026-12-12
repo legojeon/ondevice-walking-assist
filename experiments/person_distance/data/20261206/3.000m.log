@@ -1,0 +1,4 @@
+--- 2026-12-06 05:03:03 distance=3.0 seconds=20
+ToF started: /dev/i2c-1 0x29 freq=15 Hz mode=autonomous init=11641 ms
+IWRL6432 stopped.
+frames=247 missed=0 sample_rate_hz=11.32 timeouts=0 read_errors=0

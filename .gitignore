@@ -1,0 +1,55 @@
+# ===== 빌드 산출물 =====
+build/
+node_modules/
+
+# ===== Python =====
+__pycache__/
+*.pyc
+.venv*/
+venv/
+
+# ===== 세팅 때 받거나 변환하는 파일 (ENVIRONMENT.md 3장, 각 prepare_models.sh) =====
+# 최종 파이프라인
+pipeline/models/context/
+pipeline/models/download/
+pipeline/models/slm/
+pipeline/third_party/llama.cpp/
+pipeline/third_party/sysroot/
+pipeline/third_party/debs/
+# 모델 선정 실험: AI Hub 다운로드, 변환한 context binary
+experiments/*/downloads/
+experiments/*/work/
+experiments/*/models/**/ctx.bin
+# 장치 배치 실험: TFLite, GPU delegate 캐시, NPU용 Qwen 번들
+experiments/device_placement/models/tflite/*.tflite
+experiments/device_placement/models/tflite/cache/
+experiments/device_placement/models/slm_npu/**/*.bin
+# scripts/link_experiments.sh 가 만드는 링크
+experiments/device_placement/models/context
+experiments/device_placement/models/slm
+experiments/device_placement/third_party
+experiments/device_placement/data
+experiments/shared_buffer/models
+experiments/shared_buffer/third_party
+experiments/shared_buffer/data
+
+# ===== 데이터셋 (scripts/setup_datasets.sh) =====
+datasets/*
+!datasets/.gitkeep
+
+# ===== 실행 결과 =====
+# 파이프라인 실행 기록 (run.py 의 run.out_dir)
+pipeline/results/
+# 실험 중간 산출물: 모델 출력 맵, 시각화 영상
+*.npz
+*.mp4
+# 측정 회차별 원본 기록 (집계 결과 summary.json, comparison.md/csv 는 저장소에 둔다)
+experiments/*/results/**/events.jsonl
+experiments/*/results/**/stdout.log
+experiments/*/results/**/stderr.log
+
+# ===== 기타 =====
+*.zip
+.DS_Store
+.vscode/
+.idea/

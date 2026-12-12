@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1580" height="500" viewBox="0 0 1580 500" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',system-ui,sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs>
+<rect width="1580" height="500" fill="#fff"/>
+<text x="24" y="38" font-size="22" font-weight="700" fill="#1f2328" text-anchor="start" xml:space="preserve">rubikpi-multimodel-v2 파이프라인과 공유 버퍼</text>
+<text x="24" y="62" font-size="13" font-weight="400" fill="#5f6670" text-anchor="start" xml:space="preserve">1280×720 14 fps · 슬롯 2개 · FFNet 꺼짐 · ①–⑥ = 버퍼를 건네는 지점</text>
+<rect x="30" y="100" width="160" height="70" rx="6" fill="#fff" stroke="#f47230" stroke-width="1.2"/>
+<text x="110.0" y="128" font-size="14" font-weight="700" fill="#1f2328" text-anchor="middle" xml:space="preserve">카메라</text>
+<text x="110.0" y="150" font-size="11.5" font-weight="400" fill="#5f6670" text-anchor="middle" xml:space="preserve">qtiqmmfsrc</text>
+<rect x="340" y="100" width="180" height="70" rx="6" fill="#fff" stroke="#8a9099" stroke-width="1.2"/>
+<text x="430.0" y="128" font-size="14" font-weight="700" fill="#1f2328" text-anchor="middle" xml:space="preserve">슬롯 풀 · dispatcher</text>
+<text x="430.0" y="150" font-size="11.5" font-weight="400" fill="#5f6670" text-anchor="middle" xml:space="preserve">슬롯 2개, 최신 프레임 우선</text>
+<rect x="670" y="100" width="200" height="70" rx="6" fill="#fff" stroke="#8a9099" stroke-width="1.2"/>
+<text x="770.0" y="128" font-size="14" font-weight="700" fill="#1f2328" text-anchor="middle" xml:space="preserve">모델 워커</text>
+<text x="770.0" y="150" font-size="11.5" font-weight="400" fill="#5f6670" text-anchor="middle" xml:space="preserve">YOLOX · MiDaS</text>
+<rect x="1020" y="100" width="200" height="70" rx="6" fill="#fff" stroke="#8a9099" stroke-width="1.2"/>
+<text x="1120.0" y="128" font-size="14" font-weight="700" fill="#1f2328" text-anchor="middle" xml:space="preserve">정렬 스레드</text>
+<text x="1120.0" y="150" font-size="11.5" font-weight="400" fill="#5f6670" text-anchor="middle" xml:space="preserve">거리 · 추적 · 움직임</text>
+<polyline points="190,135.0 340,135.0" fill="none" stroke="#f47230" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="197.0" y="122.0" width="136" height="26" rx="4" fill="#fdeee6" stroke="#f47230" stroke-width="1.2"/>
+<text x="265.0" y="139.0" font-size="11" font-weight="600" fill="#1f2328" text-anchor="middle" xml:space="preserve">① dma-buf 매핑만</text>
+<polyline points="520,135.0 670,135.0" fill="none" stroke="#1f2328" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="527.0" y="122.0" width="136" height="26" rx="4" fill="#eef0f3" stroke="#8a9099" stroke-width="1.2"/>
+<text x="595.0" y="139.0" font-size="11" font-weight="600" fill="#1f2328" text-anchor="middle" xml:space="preserve">② 1회 복사 1.38 MB</text>
+<polyline points="870,135.0 1020,135.0" fill="none" stroke="#1f2328" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="945" y="127.0" font-size="11.5" font-weight="600" fill="#5f6670" text-anchor="middle" xml:space="preserve">검출 · 깊이</text>
+<rect x="1380" y="56" width="180" height="44" rx="6" fill="#fff" stroke="#f47230" stroke-width="1.2"/>
+<text x="1470.0" y="83.0" font-size="14" font-weight="700" fill="#1f2328" text-anchor="middle" xml:space="preserve">CPU 긴급 → [CPU]</text>
+<polyline points="1300,135.0 1300,78 1380,78" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#a)"/>
+<rect x="1380" y="113" width="180" height="44" rx="6" fill="#fff" stroke="#257de0" stroke-width="1.2"/>
+<text x="1470.0" y="140.0" font-size="14" font-weight="700" fill="#1f2328" text-anchor="middle" xml:space="preserve">SLM (GPU) → [SLM]</text>
+<polyline points="1300,135.0 1300,135 1380,135" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#a)"/>
+<rect x="1380" y="170" width="180" height="44" rx="6" fill="#fff" stroke="#8a9099" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="1470.0" y="197.0" font-size="14" font-weight="700" fill="#1f2328" text-anchor="middle" xml:space="preserve">미리보기 (--demo)</text>
+<polyline points="1300,135.0 1300,192 1380,192" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#a)"/>
+<polyline points="1220,135.0 1300,135.0" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-dasharray="6 4"/>
+<rect x="1227.0" y="223" width="150" height="26" rx="4" fill="#eef0f3" stroke="#8a9099" stroke-width="1.2"/>
+<text x="1302.0" y="240" font-size="11" font-weight="600" fill="#1f2328" text-anchor="middle" xml:space="preserve">⑥ Snapshot 포인터 공유</text>
+<rect x="670" y="300" width="200" height="70" rx="6" fill="#fff" stroke="#8a9099" stroke-width="1.2"/>
+<text x="770.0" y="328" font-size="14" font-weight="700" fill="#1f2328" text-anchor="middle" xml:space="preserve">NPU (HTP)</text>
+<text x="770.0" y="350" font-size="11.5" font-weight="400" fill="#5f6670" text-anchor="middle" xml:space="preserve">QNN execute</text>
+<polyline points="770,170 770,300" fill="none" stroke="#257de0" stroke-width="1.6" marker-end="url(#a)" marker-start="url(#a)"/>
+<rect x="685.0" y="222" width="170" height="26" rx="4" fill="#e3effc" stroke="#257de0" stroke-width="1.2"/>
+<text x="770.0" y="239" font-size="11" font-weight="600" fill="#1f2328" text-anchor="middle" xml:space="preserve">rpcmem 입력 · 출력</text>
+<text x="660" y="214" font-size="12" font-weight="400" fill="#1f2328" text-anchor="end" xml:space="preserve">③ 전처리가 입력에 바로 씀</text>
+<text x="660" y="240" font-size="12" font-weight="400" fill="#1f2328" text-anchor="end" xml:space="preserve">④ HTP가 직접 읽고 씀 (복사 없음)</text>
+<text x="660" y="266" font-size="12" font-weight="400" fill="#1f2328" text-anchor="end" xml:space="preserve">⑤ 후처리가 출력에서 바로 읽음</text>
+<rect x="1020" y="300" width="92" height="70" rx="6" fill="#fff" stroke="#8a9099" stroke-width="1.2"/>
+<text x="1066.0" y="328" font-size="14" font-weight="700" fill="#1f2328" text-anchor="middle" xml:space="preserve">ToF</text>
+<text x="1066.0" y="350" font-size="11.5" font-weight="400" fill="#5f6670" text-anchor="middle" xml:space="preserve">10 Hz</text>
+<rect x="1128" y="300" width="92" height="70" rx="6" fill="#fff" stroke="#8a9099" stroke-width="1.2"/>
+<text x="1174.0" y="328" font-size="14" font-weight="700" fill="#1f2328" text-anchor="middle" xml:space="preserve">레이더</text>
+<text x="1174.0" y="350" font-size="11.5" font-weight="400" fill="#5f6670" text-anchor="middle" xml:space="preserve">pipe</text>
+<polyline points="1066,300 1066,170" fill="none" stroke="#1f2328" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="1174,300 1174,170" fill="none" stroke="#1f2328" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="16" y="400" width="1548" height="84" rx="10" fill="#f7f8fa" stroke="#d9dde3" stroke-width="1.2"/>
+<rect x="32" y="416" width="120" height="26" rx="4" fill="#fdeee6" stroke="#f47230" stroke-width="1.2"/>
+<text x="92.0" y="433" font-size="11" font-weight="600" fill="#1f2328" text-anchor="middle" xml:space="preserve">카메라 dma-buf</text>
+<text x="162" y="434" font-size="12" font-weight="400" fill="#1f2328" text-anchor="start" xml:space="preserve">cam-server 소유, CPU는 매핑만</text>
+<rect x="420" y="416" width="90" height="26" rx="4" fill="#e3effc" stroke="#257de0" stroke-width="1.2"/>
+<text x="465.0" y="433" font-size="11" font-weight="600" fill="#1f2328" text-anchor="middle" xml:space="preserve">rpcmem</text>
+<text x="520" y="434" font-size="12" font-weight="400" fill="#1f2328" text-anchor="start" xml:space="preserve">CPU↔NPU 공유. 슬롯마다 시작 때 QNN에 1회 등록 후 재사용</text>
+<rect x="1000" y="416" width="90" height="26" rx="4" fill="#eef0f3" stroke="#8a9099" stroke-width="1.2"/>
+<text x="1045.0" y="433" font-size="11" font-weight="600" fill="#1f2328" text-anchor="middle" xml:space="preserve">CPU 힙</text>
+<text x="1100" y="434" font-size="12" font-weight="400" fill="#1f2328" text-anchor="start" xml:space="preserve">일반 캐시 메모리</text>
+<text x="32" y="468" font-size="12.5" font-weight="600" fill="#1f2328" text-anchor="start" xml:space="preserve">rpcmem 합계: 슬롯 2개 × (YOLOX 1.28 MB + MiDaS 262 KB) = 3.08 MB  ·  SceneSnapshot은 긴급·SLM·미리보기가 복사 없이 같이 읽음</text>
+</svg>

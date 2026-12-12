@@ -1,0 +1,13 @@
+== video trial0
+team_dav2s_w8a16       trial0 infer p50  98.41  pre 18.51  post  3.21  e2e p50 120.25 p95 127.99 ms
+team_midas_w8a8        trial0 infer p50   7.66  pre  8.27  post  1.02  e2e p50  16.97 p95  18.28 ms
+aihub_midas_w8a8       trial0 infer p50   7.70  pre  8.22  post  0.98  e2e p50  16.91 p95  18.24 ms
+== video trial1 (timing only, shuffled)
+team_midas_w8a8        trial1 infer p50   7.72  pre  9.74  post  0.88  e2e p50  18.34 p95  19.64 ms
+team_dav2s_w8a16       trial1 infer p50  98.80  pre 30.64  post  5.15  e2e p50 134.59 p95 138.31 ms
+aihub_midas_w8a8       trial1 infer p50   7.79  pre  9.70  post  0.89  e2e p50  18.37 p95  19.67 ms
+== video trial2 (timing only, shuffled)
+aihub_midas_w8a8       trial2 infer p50   7.76  pre  9.70  post  0.89  e2e p50  18.36 p95  19.70 ms
+team_midas_w8a8        trial2 infer p50   7.69  pre  9.73  post  0.89  e2e p50  18.30 p95  19.60 ms
+team_dav2s_w8a16       trial2 infer p50  98.83  pre 30.51  post  5.14  e2e p50 134.48 p95 138.12 ms
+DONE

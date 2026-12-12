@@ -1,0 +1,58 @@
+{
+ "yolov8n_w8a16": {
+  "P3_80x80": {
+   "mean_max_score": 0.688125321875279,
+   "mean_candidates_ge_025": 19.952789699570815
+  },
+  "P4_40x40": {
+   "mean_max_score": 0.6986014215775108,
+   "mean_candidates_ge_025": 15.587982832618026
+  },
+  "P5_20x20": {
+   "mean_max_score": 0.37563704111587987,
+   "mean_candidates_ge_025": 4.407725321888412
+  }
+ },
+ "yolo11n_w8a8": {
+  "P3_80x80": {
+   "mean_max_score": 0.03145118025751073,
+   "mean_candidates_ge_025": 0.10300429184549356
+  },
+  "P4_40x40": {
+   "mean_max_score": 0.08105887875536481,
+   "mean_candidates_ge_025": 0.2575107296137339
+  },
+  "P5_20x20": {
+   "mean_max_score": 0.2383986051502146,
+   "mean_candidates_ge_025": 2.92274678111588
+  }
+ },
+ "yolox_s_w8a8": {
+  "P3_80x80": {
+   "mean_max_score": 0.7458028321358268,
+   "mean_candidates_ge_025": 34.03862660944206
+  },
+  "P4_40x40": {
+   "mean_max_score": 0.8046794170473778,
+   "mean_candidates_ge_025": 18.59656652360515
+  },
+  "P5_20x20": {
+   "mean_max_score": 0.20910942176149064,
+   "mean_candidates_ge_025": 1.206008583690987
+  }
+ },
+ "yolox_s_w8a16": {
+  "P3_80x80": {
+   "mean_max_score": 0.7935732345340589,
+   "mean_candidates_ge_025": 34.927038626609445
+  },
+  "P4_40x40": {
+   "mean_max_score": 0.8219152296945261,
+   "mean_candidates_ge_025": 19.69527896995708
+  },
+  "P5_20x20": {
+   "mean_max_score": 0.3019299587472682,
+   "mean_candidates_ge_025": 1.8068669527896997
+  }
+ }
+}

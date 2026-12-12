@@ -1,0 +1,5 @@
+# 그래프, 데이터셋 준비 도구용 Python 패키지 (파이프라인과 모델 실험 실행에는 필요 없음. 그쪽은 시스템 Python 사용).
+# 측정 당시 쓴 버전 그대로:
+#   python3 -m venv .venv-tools && .venv-tools/bin/pip install -r requirements-tools.txt
+matplotlib==3.11.2
+Pillow==11.3.0

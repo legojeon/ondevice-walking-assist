@@ -1,0 +1,12 @@
+cores 0-3
+team_dav2s_w8a16 pre p50 11.07 ms
+team_midas_w8a8 pre p50 3.77 ms
+aihub_midas_w8a8 pre p50 3.78 ms
+cores 4-6
+team_dav2s_w8a16 pre p50 3.45 ms
+team_midas_w8a8 pre p50 1.18 ms
+aihub_midas_w8a8 pre p50 1.18 ms
+cores 7
+team_dav2s_w8a16 pre p50 3.72 ms
+team_midas_w8a8 pre p50 1.02 ms
+aihub_midas_w8a8 pre p50 1.01 ms

@@ -1,0 +1,84 @@
+{
+  "aihm_version": "0.1.dev1+gbb8501698",
+  "model_id": "yolox",
+  "model_name": "Yolo-X",
+  "runtime": "RUNTIME_QNN_DLC",
+  "precision": "PRECISION_W8A16",
+  "tool_versions": {
+    "qairt": "2.51.0.260929181845"
+  },
+  "model_files": [
+    {
+      "filename": "yolox.dlc",
+      "inputs": [
+        {
+          "name": "image",
+          "shape": [
+            1,
+            640,
+            640,
+            3
+          ],
+          "dtype": "DTYPE_UINT16",
+          "quantization_parameters": {
+            "scale": 1.5259021893143654e-05
+          },
+          "value_range": {
+            "double_r": {
+              "min": 0.0,
+              "max": 1.0
+            }
+          },
+          "io_type": "IO_TYPE_IMAGE",
+          "image_metadata": {
+            "color_format": "COLOR_FORMAT_RGB"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "boxes",
+          "shape": [
+            1,
+            8400,
+            4
+          ],
+          "dtype": "DTYPE_UINT16",
+          "quantization_parameters": {
+            "scale": 0.018408579751849174,
+            "zero_point": 16052
+          },
+          "io_type": "IO_TYPE_TENSOR"
+        },
+        {
+          "name": "scores",
+          "shape": [
+            1,
+            8400
+          ],
+          "dtype": "DTYPE_UINT16",
+          "quantization_parameters": {
+            "scale": 1.4829243809799664e-05
+          },
+          "io_type": "IO_TYPE_TENSOR"
+        },
+        {
+          "name": "class_idx",
+          "shape": [
+            1,
+            8400
+          ],
+          "dtype": "DTYPE_UINT8",
+          "io_type": "IO_TYPE_TENSOR"
+        }
+      ]
+    }
+  ],
+  "supplementary_files": [
+    {
+      "filename": "labels.txt",
+      "description": "Mapping of model prediction indices -> string labels."
+    }
+  ],
+  "use_case": "MODEL_USE_CASE_OBJECT_DETECTION"
+}

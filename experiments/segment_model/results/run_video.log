@@ -1,0 +1,28 @@
+== video trial0
+ddrnet23_slim_w8a8         trial0 infer p50  139.5  pre   9.6  post_fast   2.7  post_full  29.3 ms
+pidnet_w8a8                trial0 infer p50  145.0  pre   8.6  post_fast   2.8  post_full  29.6 ms
+ffnet_40s_w8a8             trial0 infer p50   74.6  pre   3.6  post_fast   2.7  post_full  27.4 ms
+ffnet_54s_w8a8             trial0 infer p50   83.8  pre   9.0  post_fast   2.6  post_full  27.7 ms
+ffnet_78s_w8a8             trial0 infer p50   83.8  pre   9.0  post_fast   2.5  post_full  27.4 ms
+ffnet_78s_lowres_w8a8      trial0 infer p50   33.5  pre   3.6  post_fast   2.4  post_full  24.7 ms
+ffnet_122ns_lowres_w8a8    trial0 infer p50   31.2  pre   3.6  post_fast   2.4  post_full  25.8 ms
+segformer_base_w8a8        trial0 infer p50   32.9  pre   1.0  post_fast   0.6  post_full  87.7 ms
+== video trial1 (timing only, shuffled)
+pidnet_w8a8                trial1 infer p50  145.3  pre   9.9  post_fast   2.8  post_full  28.5 ms
+segformer_base_w8a8        trial1 infer p50   33.0  pre   1.0  post_fast   0.6  post_full  85.8 ms
+ffnet_122ns_lowres_w8a8    trial1 infer p50   31.4  pre   3.7  post_fast   2.4  post_full  24.6 ms
+ffnet_78s_w8a8             trial1 infer p50   83.1  pre   8.9  post_fast   2.7  post_full  26.3 ms
+ffnet_54s_w8a8             trial1 infer p50   83.9  pre   9.1  post_fast   2.7  post_full  26.0 ms
+ffnet_78s_lowres_w8a8      trial1 infer p50   33.6  pre   3.6  post_fast   2.4  post_full  24.4 ms
+ffnet_40s_w8a8             trial1 infer p50   79.5  pre   9.2  post_fast   2.7  post_full  27.0 ms
+ddrnet23_slim_w8a8         trial1 infer p50  140.5  pre   9.7  post_fast   2.8  post_full  28.2 ms
+== video trial2 (timing only, shuffled)
+ffnet_40s_w8a8             trial2 infer p50   79.3  pre   8.8  post_fast   2.7  post_full  26.1 ms
+segformer_base_w8a8        trial2 infer p50   33.1  pre   1.0  post_fast   0.6  post_full  84.0 ms
+ffnet_122ns_lowres_w8a8    trial2 infer p50   31.4  pre   3.7  post_fast   2.4  post_full  24.4 ms
+ffnet_78s_w8a8             trial2 infer p50   84.0  pre   8.8  post_fast   2.7  post_full  26.8 ms
+ffnet_54s_w8a8             trial2 infer p50   83.9  pre   9.0  post_fast   2.7  post_full  26.1 ms
+ffnet_78s_lowres_w8a8      trial2 infer p50   33.5  pre   3.6  post_fast   2.4  post_full  24.4 ms
+ddrnet23_slim_w8a8         trial2 infer p50  140.4  pre   9.4  post_fast   2.7  post_full  28.0 ms
+pidnet_w8a8                trial2 infer p50  144.7  pre   9.4  post_fast   2.8  post_full  28.1 ms
+DONE

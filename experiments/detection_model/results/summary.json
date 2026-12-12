@@ -1,0 +1,654 @@
+{
+ "yolov8n_w8a16": {
+  "name": "YOLOv8n W8A16 (\uae30\uc900\uc120)",
+  "trials": 3,
+  "ctx_mib": 3.80078125,
+  "load_ms": 218.23387099993852,
+  "pss_model_mib": 15.3154296875,
+  "input_dtype": "uint16",
+  "pre_p50": 5.020366999815451,
+  "pre_p95": 5.673239600127999,
+  "pre_p50_range": [
+   4.975165999894671,
+   5.219733000558335
+  ],
+  "infer_p50": 18.26585300022998,
+  "infer_p95": 18.918824700358524,
+  "infer_p50_range": [
+   18.226155999400362,
+   18.273644000146305
+  ],
+  "post_p50": 4.065363999870897,
+  "post_p95": 4.888446400309475,
+  "post_p50_range": [
+   3.942145000110031,
+   4.076042000633606
+  ],
+  "e2e_p50": 27.151678000336688,
+  "e2e_p95": 28.722478299823702,
+  "camvid": {
+   "model": "yolov8n_w8a16",
+   "name": "YOLOv8n W8A16 (\uae30\uc900\uc120)",
+   "images": 233,
+   "geometry": {
+    "src": [
+     360,
+     480
+    ],
+    "r": 1.3333333333333333,
+    "size": [
+     480,
+     640
+    ],
+    "top": 80,
+    "left": 0
+   },
+   "classes": {
+    "pedestrian": {
+     "ap50": 0.6215404887358706,
+     "n_gt": 302,
+     "recall": 0.7847682119205298,
+     "precision": 0.41725352112676056,
+     "pixel_recall": 0.8137067452357071,
+     "valid_det_rate": 0.9262435677530018,
+     "detections": 583
+    },
+    "car": {
+     "ap50": 0.623834536460166,
+     "n_gt": 273,
+     "recall": 0.8241758241758241,
+     "precision": 0.49889135254988914,
+     "pixel_recall": 0.9491146402655454,
+     "valid_det_rate": 0.9813432835820896,
+     "detections": 536
+    },
+    "bicyclist": {
+     "ap50": 0.10088834421832232,
+     "n_gt": 46,
+     "recall": 0.1956521739130435,
+     "precision": 0.10843373493975904,
+     "pixel_recall": 0.3408816583573865,
+     "valid_det_rate": 0.26506024096385544,
+     "detections": 83
+    }
+   },
+   "mean_ap50": 0.44875445647145296
+  },
+  "MOT17-02": {
+   "per_frame": {
+    "person": 7.13,
+    "vehicle": 0.0,
+    "all": 8.03
+   },
+   "persistence": 0.8798498122653317,
+   "seg_ref": {
+    "person": {
+     "seg_pixel_recall": 0.736926614573294,
+     "det_on_seg_rate": 0.9992987377279102,
+     "detections": 1426
+    },
+    "vehicle": {
+     "seg_pixel_recall": 0.0,
+     "det_on_seg_rate": null,
+     "detections": 0
+    }
+   }
+  },
+  "MOT17-04": {
+   "per_frame": {
+    "person": 8.93142857142857,
+    "vehicle": 1.0,
+    "all": 9.93142857142857
+   },
+   "persistence": 0.913997113997114,
+   "seg_ref": {
+    "person": {
+     "seg_pixel_recall": 0.2930998526263104,
+     "det_on_seg_rate": 0.9846449136276392,
+     "detections": 3126
+    },
+    "vehicle": {
+     "seg_pixel_recall": 0.9780462871004636,
+     "det_on_seg_rate": 1.0,
+     "detections": 350
+    }
+   }
+  },
+  "MOT17-05": {
+   "per_frame": {
+    "person": 5.5602006688963215,
+    "vehicle": 0.3110367892976589,
+    "all": 6.750836120401337
+   },
+   "persistence": 0.8550868486352358,
+   "seg_ref": {
+    "person": {
+     "seg_pixel_recall": 0.8267301659376416,
+     "det_on_seg_rate": 0.9942857142857143,
+     "detections": 3325
+    },
+    "vehicle": {
+     "seg_pixel_recall": 0.41284975680747577,
+     "det_on_seg_rate": 0.8924731182795699,
+     "detections": 186
+    }
+   }
+  },
+  "MOT17-09": {
+   "per_frame": {
+    "person": 6.9714285714285715,
+    "vehicle": 0.0,
+    "all": 7.445714285714286
+   },
+   "persistence": 0.904320987654321,
+   "seg_ref": {
+    "person": {
+     "seg_pixel_recall": 0.9339309071598373,
+     "det_on_seg_rate": 0.9,
+     "detections": 1220
+    },
+    "vehicle": {
+     "seg_pixel_recall": 0.0,
+     "det_on_seg_rate": null,
+     "detections": 0
+    }
+   }
+  },
+  "mean": {
+   "persistence": 0.8883136906380007,
+   "baseline_recall": null
+  }
+ },
+ "yolo11n_w8a8": {
+  "name": "YOLO11n W8A8 (AI Hub)",
+  "trials": 3,
+  "ctx_mib": 3.26953125,
+  "load_ms": 220.36320400002296,
+  "pss_model_mib": 12.3388671875,
+  "input_dtype": "uint8",
+  "pre_p50": 0.9189120000883122,
+  "pre_p95": 1.0089226004311058,
+  "pre_p50_range": [
+   0.9143280003627297,
+   0.9192239995172713
+  ],
+  "infer_p50": 7.8783979997751885,
+  "infer_p95": 8.794652799952019,
+  "infer_p50_range": [
+   6.9015770004625665,
+   7.958452000821126
+  ],
+  "post_p50": 0.9224530003848486,
+  "post_p95": 1.9917155999792155,
+  "post_p50_range": [
+   0.9030270002767793,
+   0.9407329998794012
+  ],
+  "e2e_p50": 9.832255999754125,
+  "e2e_p95": 11.119674299425236,
+  "camvid": {
+   "model": "yolo11n_w8a8",
+   "name": "YOLO11n W8A8 (AI Hub)",
+   "images": 233,
+   "geometry": {
+    "src": [
+     360,
+     480
+    ],
+    "r": 1.3333333333333333,
+    "size": [
+     480,
+     640
+    ],
+    "top": 80,
+    "left": 0
+   },
+   "classes": {
+    "pedestrian": {
+     "ap50": 0.002605178867544916,
+     "n_gt": 302,
+     "recall": 0.019867549668874173,
+     "precision": 0.039735099337748346,
+     "pixel_recall": 0.2660912424774323,
+     "valid_det_rate": 0.08609271523178808,
+     "detections": 151
+    },
+    "car": {
+     "ap50": 0.0,
+     "n_gt": 273,
+     "recall": 0.0,
+     "precision": 0.0,
+     "pixel_recall": 0.0001488314852381679,
+     "valid_det_rate": 0.0,
+     "detections": 2
+    },
+    "bicyclist": {
+     "ap50": 0.0021844045396162888,
+     "n_gt": 46,
+     "recall": 0.0,
+     "precision": 0.0,
+     "pixel_recall": 0.0,
+     "valid_det_rate": 0.0,
+     "detections": 7
+    }
+   },
+   "mean_ap50": 0.0015965278023870684
+  },
+  "MOT17-02": {
+   "per_frame": {
+    "person": 2.255,
+    "vehicle": 0.055,
+    "all": 3.205
+   },
+   "persistence": 0.3640625,
+   "seg_ref": {
+    "person": {
+     "seg_pixel_recall": 0.22182126635331564,
+     "det_on_seg_rate": 0.9933481152993349,
+     "detections": 451
+    },
+    "vehicle": {
+     "seg_pixel_recall": 0.0,
+     "det_on_seg_rate": 0.0,
+     "detections": 11
+    }
+   },
+   "baseline_recall": 0.14446002805049088
+  },
+  "MOT17-04": {
+   "per_frame": {
+    "person": 0.2571428571428571,
+    "vehicle": 0.0,
+    "all": 0.6285714285714286
+   },
+   "persistence": 0.125,
+   "seg_ref": {
+    "person": {
+     "seg_pixel_recall": 0.02634103471843137,
+     "det_on_seg_rate": 0.9111111111111111,
+     "detections": 90
+    },
+    "vehicle": {
+     "seg_pixel_recall": 0.0,
+     "det_on_seg_rate": null,
+     "detections": 0
+    }
+   },
+   "baseline_recall": 0.019275028768699656
+  },
+  "MOT17-05": {
+   "per_frame": {
+    "person": 0.19732441471571907,
+    "vehicle": 0.11204013377926421,
+    "all": 1.0668896321070234
+   },
+   "persistence": 0.19747235387045814,
+   "seg_ref": {
+    "person": {
+     "seg_pixel_recall": 0.01507609055824969,
+     "det_on_seg_rate": 0.9830508474576272,
+     "detections": 118
+    },
+    "vehicle": {
+     "seg_pixel_recall": 0.04949638083566313,
+     "det_on_seg_rate": 0.04477611940298507,
+     "detections": 67
+    }
+   },
+   "baseline_recall": 0.029906009683850755
+  },
+  "MOT17-09": {
+   "per_frame": {
+    "person": 0.13142857142857142,
+    "vehicle": 0.011428571428571429,
+    "all": 0.72
+   },
+   "persistence": 0.032,
+   "seg_ref": {
+    "person": {
+     "seg_pixel_recall": 0.03160892297712944,
+     "det_on_seg_rate": 0.6956521739130435,
+     "detections": 23
+    },
+    "vehicle": {
+     "seg_pixel_recall": 0.0,
+     "det_on_seg_rate": 0.0,
+     "detections": 2
+    }
+   },
+   "baseline_recall": 0.002459016393442623
+  },
+  "mean": {
+   "persistence": 0.17963371346761453,
+   "baseline_recall": 0.04902502072412098
+  }
+ },
+ "yolox_s_w8a8": {
+  "name": "YOLOX-S W8A8 (AI Hub)",
+  "trials": 3,
+  "ctx_mib": 9.1640625,
+  "load_ms": 246.10037399997964,
+  "pss_model_mib": 18.2177734375,
+  "input_dtype": "uint8",
+  "pre_p50": 0.8800069999779225,
+  "pre_p95": 0.960716299869091,
+  "pre_p50_range": [
+   0.8656330001031165,
+   0.8819869999570074
+  ],
+  "infer_p50": 10.85215200055245,
+  "infer_p95": 11.96518950000609,
+  "infer_p50_range": [
+   10.768876999463828,
+   10.8830429999216
+  ],
+  "post_p50": 2.3712860001978697,
+  "post_p95": 3.288560199962376,
+  "post_p50_range": [
+   2.367639000112831,
+   2.38373199954367
+  ],
+  "e2e_p50": 14.138493999780621,
+  "e2e_p95": 15.318375800143258,
+  "camvid": {
+   "model": "yolox_s_w8a8",
+   "name": "YOLOX-S W8A8 (AI Hub)",
+   "images": 233,
+   "geometry": {
+    "src": [
+     360,
+     480
+    ],
+    "r": 1.3333333333333333,
+    "size": [
+     480,
+     640
+    ],
+    "top": 80,
+    "left": 0
+   },
+   "classes": {
+    "pedestrian": {
+     "ap50": 0.6502028437321907,
+     "n_gt": 302,
+     "recall": 0.8145695364238411,
+     "precision": 0.35344827586206895,
+     "pixel_recall": 0.843205397442327,
+     "valid_det_rate": 0.9102564102564102,
+     "detections": 702
+    },
+    "car": {
+     "ap50": 0.6116130850442846,
+     "n_gt": 273,
+     "recall": 0.8315018315018315,
+     "precision": 0.3777038269550749,
+     "pixel_recall": 0.9511051050450121,
+     "valid_det_rate": 0.9731743666169895,
+     "detections": 671
+    },
+    "bicyclist": {
+     "ap50": 0.11534322335012817,
+     "n_gt": 46,
+     "recall": 0.2826086956521739,
+     "precision": 0.10077519379844961,
+     "pixel_recall": 0.4525321437942797,
+     "valid_det_rate": 0.24806201550387597,
+     "detections": 129
+    }
+   },
+   "mean_ap50": 0.45905305070886776
+  },
+  "MOT17-02": {
+   "per_frame": {
+    "person": 7.14,
+    "vehicle": 0.0,
+    "all": 8.63
+   },
+   "persistence": 0.8974956319161328,
+   "seg_ref": {
+    "person": {
+     "seg_pixel_recall": 0.7408811885592278,
+     "det_on_seg_rate": 0.9992997198879552,
+     "detections": 1428
+    },
+    "vehicle": {
+     "seg_pixel_recall": 0.0,
+     "det_on_seg_rate": null,
+     "detections": 0
+    }
+   },
+   "baseline_recall": 0.8744740532959326
+  },
+  "MOT17-04": {
+   "per_frame": {
+    "person": 8.151428571428571,
+    "vehicle": 1.0,
+    "all": 9.257142857142858
+   },
+   "persistence": 0.9195295574125658,
+   "seg_ref": {
+    "person": {
+     "seg_pixel_recall": 0.2793159489943612,
+     "det_on_seg_rate": 0.9747634069400631,
+     "detections": 2853
+    },
+    "vehicle": {
+     "seg_pixel_recall": 0.9360620269486014,
+     "det_on_seg_rate": 1.0,
+     "detections": 350
+    }
+   },
+   "baseline_recall": 0.807825086306099
+  },
+  "MOT17-05": {
+   "per_frame": {
+    "person": 5.801003344481606,
+    "vehicle": 0.2993311036789298,
+    "all": 7.576923076923077
+   },
+   "persistence": 0.8505747126436781,
+   "seg_ref": {
+    "person": {
+     "seg_pixel_recall": 0.837931089357648,
+     "det_on_seg_rate": 0.9959642548284808,
+     "detections": 3469
+    },
+    "vehicle": {
+     "seg_pixel_recall": 0.40972463712611545,
+     "det_on_seg_rate": 0.9553072625698324,
+     "detections": 179
+    }
+   },
+   "baseline_recall": 0.9125605240672173
+  },
+  "MOT17-09": {
+   "per_frame": {
+    "person": 7.405714285714286,
+    "vehicle": 0.005714285714285714,
+    "all": 7.954285714285715
+   },
+   "persistence": 0.8967509025270758,
+   "seg_ref": {
+    "person": {
+     "seg_pixel_recall": 0.9446679901204296,
+     "det_on_seg_rate": 0.8811728395061729,
+     "detections": 1296
+    },
+    "vehicle": {
+     "seg_pixel_recall": 0.0,
+     "det_on_seg_rate": 0.0,
+     "detections": 1
+    }
+   },
+   "baseline_recall": 0.9475409836065574
+  },
+  "mean": {
+   "persistence": 0.8910877011248631,
+   "baseline_recall": 0.8856001618189515
+  }
+ },
+ "yolox_s_w8a16": {
+  "name": "YOLOX-S W8A16 (AI Hub)",
+  "trials": 3,
+  "ctx_mib": 9.3828125,
+  "load_ms": 218.11937100028445,
+  "pss_model_mib": 19.650390625,
+  "input_dtype": "uint16",
+  "pre_p50": 5.611013999441639,
+  "pre_p95": 5.897471599655545,
+  "pre_p50_range": [
+   5.589091999354423,
+   5.632731000332569
+  ],
+  "infer_p50": 23.64187400053197,
+  "infer_p95": 24.63066750051439,
+  "infer_p50_range": [
+   23.586865999277506,
+   23.65560600082972
+  ],
+  "post_p50": 2.5592960000722087,
+  "post_p95": 3.5731570005737003,
+  "post_p50_range": [
+   2.5561200000083772,
+   2.5629929996284773
+  ],
+  "e2e_p50": 32.03408900026261,
+  "e2e_p95": 33.4956264997345,
+  "camvid": {
+   "model": "yolox_s_w8a16",
+   "name": "YOLOX-S W8A16 (AI Hub)",
+   "images": 233,
+   "geometry": {
+    "src": [
+     360,
+     480
+    ],
+    "r": 1.3333333333333333,
+    "size": [
+     480,
+     640
+    ],
+    "top": 80,
+    "left": 0
+   },
+   "classes": {
+    "pedestrian": {
+     "ap50": 0.6641118504457084,
+     "n_gt": 302,
+     "recall": 0.8344370860927153,
+     "precision": 0.36363636363636365,
+     "pixel_recall": 0.8663098671013039,
+     "valid_det_rate": 0.9072753209700428,
+     "detections": 701
+    },
+    "car": {
+     "ap50": 0.6419007416528061,
+     "n_gt": 273,
+     "recall": 0.8315018315018315,
+     "precision": 0.3873720136518771,
+     "pixel_recall": 0.9585548087577949,
+     "valid_det_rate": 0.9513274336283186,
+     "detections": 678
+    },
+    "bicyclist": {
+     "ap50": 0.14355565498678402,
+     "n_gt": 46,
+     "recall": 0.30434782608695654,
+     "precision": 0.10606060606060606,
+     "pixel_recall": 0.4584492259249541,
+     "valid_det_rate": 0.25,
+     "detections": 132
+    }
+   },
+   "mean_ap50": 0.48318941569509954
+  },
+  "MOT17-02": {
+   "per_frame": {
+    "person": 7.165,
+    "vehicle": 0.0,
+    "all": 8.46
+   },
+   "persistence": 0.9007724301841948,
+   "seg_ref": {
+    "person": {
+     "seg_pixel_recall": 0.7404542848528881,
+     "det_on_seg_rate": 1.0,
+     "detections": 1433
+    },
+    "vehicle": {
+     "seg_pixel_recall": 0.0,
+     "det_on_seg_rate": null,
+     "detections": 0
+    }
+   },
+   "baseline_recall": 0.876577840112202
+  },
+  "MOT17-04": {
+   "per_frame": {
+    "person": 7.96,
+    "vehicle": 1.0,
+    "all": 8.962857142857143
+   },
+   "persistence": 0.9331841432225064,
+   "seg_ref": {
+    "person": {
+     "seg_pixel_recall": 0.2749170565654466,
+     "det_on_seg_rate": 0.9777458722182341,
+     "detections": 2786
+    },
+    "vehicle": {
+     "seg_pixel_recall": 0.9716575890981761,
+     "det_on_seg_rate": 1.0,
+     "detections": 350
+    }
+   },
+   "baseline_recall": 0.7986191024165707
+  },
+  "MOT17-05": {
+   "per_frame": {
+    "person": 5.774247491638796,
+    "vehicle": 0.31438127090301005,
+    "all": 7.453177257525083
+   },
+   "persistence": 0.8593258426966293,
+   "seg_ref": {
+    "person": {
+     "seg_pixel_recall": 0.8391408855595034,
+     "det_on_seg_rate": 0.9968143643208804,
+     "detections": 3453
+    },
+    "vehicle": {
+     "seg_pixel_recall": 0.41725403086821644,
+     "det_on_seg_rate": 0.9468085106382979,
+     "detections": 188
+    }
+   },
+   "baseline_recall": 0.9179720877242951
+  },
+  "MOT17-09": {
+   "per_frame": {
+    "person": 7.32,
+    "vehicle": 0.005714285714285714,
+    "all": 7.805714285714286
+   },
+   "persistence": 0.9013980868285504,
+   "seg_ref": {
+    "person": {
+     "seg_pixel_recall": 0.9435659831990277,
+     "det_on_seg_rate": 0.8821233411397346,
+     "detections": 1281
+    },
+    "vehicle": {
+     "seg_pixel_recall": 0.0,
+     "det_on_seg_rate": 0.0,
+     "detections": 1
+    }
+   },
+   "baseline_recall": 0.9475409836065574
+  },
+  "mean": {
+   "persistence": 0.8986701257329702,
+   "baseline_recall": 0.8851775034649063
+  }
+ }
+}

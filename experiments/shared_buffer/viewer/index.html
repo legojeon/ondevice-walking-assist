@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sayvision</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #1d1d1f; --secondary: #606066; --line: #dedee2; --blue: #0066cc;
+  font: 400 16px/1.47 -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+  color: var(--ink); background: white;
+}
+* { box-sizing: border-box }
+body, h1, h2, p, dl, dd, ol, figure { margin: 0 }
+body { max-width: 1220px; margin-inline: auto; padding: 0 clamp(20px, 5vw, 72px) 48px }
+header { padding-top: clamp(28px, 5vh, 56px); border-bottom: 1px solid var(--line) }
+h1, h2, figcaption { font-family: "SF Pro Display", -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 600 }
+h1 { font-size: clamp(40px, 5vw, 56px); line-height: 1.07; letter-spacing: -.045em }
+.toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px 28px; margin: 14px 0 20px }
+dl { display: flex; flex-wrap: wrap; gap: 8px; font-size: 13px; font-variant-numeric: tabular-nums }
+dl > div {
+  display: inline-flex; align-items: center; gap: 8px; white-space: nowrap;
+  padding: 5px 11px; border: 1px solid #dddde1; border-radius: 999px; background: #fafafc;
+}
+dt { color: var(--ink); font-weight: 600 }
+dd { display: inline-flex; align-items: center; gap: 5px; color: var(--secondary) }
+dd::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #85858b }
+dd[data-active] { color: #176442 }
+dd[data-active]::before { background: #238555 }
+button { font: inherit; font-size: 13px; font-weight: 500; color: var(--blue); cursor: pointer }
+#pause { flex: none; border: 0; border-radius: 999px; background: #f5f5f7; padding: 9px 15px; min-height: 36px }
+#latest { border: 0; background: transparent; padding: 6px 0 6px 6px }
+button:hover { text-decoration: underline }
+:focus-visible { outline: 3px solid #0071e3; outline-offset: 3px }
+main { display: grid; grid-template-columns: minmax(0, 1.28fr) minmax(0, 1fr); column-gap: clamp(28px, 4vw, 60px); padding-top: clamp(24px, 3vw, 38px) }
+.feeds { display: grid; gap: 26px }
+.panel-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 12px; min-height: 28px }
+figcaption, h2 { font-size: 22px; line-height: 1.2; letter-spacing: -.035em }
+.note, #empty { color: var(--secondary); font: 400 13px/1.45 -apple-system, BlinkMacSystemFont, system-ui, sans-serif; letter-spacing: normal }
+.stage { isolation: isolate; position: relative; aspect-ratio: 16/9; border-radius: 14px; overflow: hidden; background: white }
+.stage::after { content: ""; position: absolute; inset: 0; border: 1px solid var(--line); border-radius: inherit; pointer-events: none }
+.stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block }
+.note { margin-top: 8px }
+.history { display: flex; flex-direction: column; min-width: 0; border-left: 1px solid var(--line); padding-left: clamp(24px, 3vw, 44px) }
+.log-box { position: relative; flex: 1; min-height: 180px }
+.log-view { position: absolute; inset: 0; overflow-y: auto; overflow-anchor: none; overscroll-behavior: contain; scrollbar-gutter: stable; background: white }
+#empty { padding-top: 12px }
+ol { list-style: none; padding: 0 }
+li { padding: 15px 0; border-bottom: 1px solid #ededf0 }
+li time { display: block; font-size: 12px; color: var(--secondary); font-variant-numeric: tabular-nums }
+li p { margin-top: 4px; white-space: pre-wrap; overflow-wrap: anywhere }
+@media (max-width: 720px) {
+  .toolbar { align-items: flex-start }
+  main { grid-template-columns: minmax(0, 1fr); row-gap: 30px }
+  .history { border-left: 0; border-top: 1px solid var(--line); padding: 22px 0 0 }
+  .log-box { min-height: clamp(220px, 45vh, 400px) }
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Sayvision</h1>
+  <div class="toolbar">
+    <dl aria-label="System status">
+      <div><dt>Camera</dt><dd id="cameraState">Waiting</dd></div>
+      <div><dt>YOLOX</dt><dd id="yoloState">Waiting</dd></div>
+      <div><dt>ToF</dt><dd id="tofState">Waiting</dd></div>
+      <div><dt>Radar</dt><dd id="radarState">Waiting</dd></div>
+      <div><dt>MiDaS</dt><dd id="depthState">Waiting</dd></div>
+      <div><dt>SLM</dt><dd id="slmState">Waiting</dd></div>
+    </dl>
+    <button id="pause" type="button" aria-label="Pause preview">Pause</button>
+  </div>
+</header>
+<main>
+  <section class="feeds" aria-label="Live views">
+    <figure>
+      <figcaption class="panel-head">YOLO + Radar</figcaption>
+      <div class="stage"><canvas id="camera" width="640" height="360" aria-label="Camera with YOLOX detections and radar tracks"></canvas></div>
+    </figure>
+    <figure>
+      <figcaption class="panel-head">Depth + ToF</figcaption>
+      <div class="stage"><canvas id="heat" width="320" height="180" aria-label="MiDaS relative depth, brighter is closer"></canvas><canvas id="tofOverlay" width="640" height="360" aria-label="ToF distances and radar anchors"></canvas></div>
+      <p class="note" id="tofLegend" hidden>Grid in cm · ToF measured · ≈ estimated · — unavailable</p>
+    </figure>
+  </section>
+  <section class="history" aria-labelledby="log-title">
+    <div class="panel-head"><h2 id="log-title">Alert log</h2><button id="latest" type="button" hidden>Back to latest</button></div>
+    <div class="log-box"><div class="log-view" id="logView" tabindex="0" role="region" aria-labelledby="log-title">
+      <p id="empty">Waiting for an alert.</p><ol id="entries" aria-label="Alerts, newest first"></ol>
+    </div></div>
+  </section>
+</main>
+<script type="module" src="/viewer.js"></script>
+</body>
+</html>

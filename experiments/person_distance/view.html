@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>person_distance view</title>
+<style>
+  body { font: 14px/1.4 system-ui, sans-serif; color: #1f2328; background: #f6f7f9; margin: 16px; }
+  h1 { font-size: 18px; margin: 0 0 12px; }
+  .row { display: flex; gap: 16px; flex-wrap: wrap; align-items: flex-start; }
+  .card { background: #fff; border: 1px solid #e3e6ea; border-radius: 8px; padding: 12px; }
+  .card h2 { font-size: 14px; margin: 0 0 8px; }
+  canvas { display: block; }
+  table { border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  th, td { padding: 4px 10px; text-align: right; border-bottom: 1px solid #eef0f3; }
+  th:first-child, td:first-child { text-align: left; }
+  .note { color: #6b7280; font-size: 12px; margin-top: 6px; }
+  .sw { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }
+</style>
+</head>
+<body>
+<h1 id="title">person_distance</h1>
+<div class="row">
+  <div class="card">
+    <h2>mmWave 위에서 본 점 (x, y)</h2>
+    <canvas id="radar" width="520" height="560"></canvas>
+    <div class="note">원호 = 센서로부터 거리 1 m 간격, 점선 원호 = 참값, 점선 박스 = 분석 통로, 회색 칸 = 빈 방 정지 반사(제외 영역)</div>
+  </div>
+  <div>
+    <div class="card">
+      <h2>ToF 8×8 (센서 원래 순서, m)</h2>
+      <canvas id="tof" width="336" height="336"></canvas>
+      <div class="note">흰색 = 무효, 연회색 = 빈 방과 같은 거리, 연파랑 = 새로 생긴/가까워진 zone, 파랑 = 사람으로 고른 zone</div>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <h2>누적 결과</h2>
+      <table id="stats"></table>
+    </div>
+  </div>
+</div>
+<div class="card" style="margin-top:16px">
+  <h2>프레임별 측정 거리 (최근 60초)</h2>
+  <canvas id="timeline" width="1060" height="240"></canvas>
+  <div class="note">아래쪽 짧은 막대 = 사람을 못 찾은 프레임</div>
+</div>
+<script>
+const C = { radar: '#f47230', tof: '#257de0', ink: '#1f2328', muted: '#6b7280', grid: '#e5e7eb' };
+const $ = id => document.getElementById(id);
+const f2 = v => v == null ? '–' : v.toFixed(2);
+const mm = v => v == null ? '–' : (v >= 0 ? '+' : '') + Math.round(v * 1000);
+
+function dashed(ctx, on) { ctx.setLineDash(on ? [5, 4] : []); }
+
+function drawRadar(s) {
+  const cv = $('radar'), ctx = cv.getContext('2d'), W = cv.width, H = cv.height;
+  const scale = 100, X = x => W / 2 + x * scale, Y = y => H - 20 - y * scale;
+  ctx.clearRect(0, 0, W, H);
+  ctx.font = '12px system-ui';
+  // background clutter cells: core cells and their neighbours (both are excluded)
+  if (s.clutter) {
+    const c = s.clutter.cell_m, core = new Set(s.clutter.cells.map(k => k.join())), near = new Set();
+    for (const [cx, cy] of s.clutter.cells) for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) near.add([cx + dx, cy + dy].join());
+    for (const k of near) {
+      const [cx, cy] = k.split(',').map(Number);
+      ctx.fillStyle = core.has(k) ? '#d5d9df' : '#eef0f3';
+      ctx.fillRect(X(cx * c), Y((cy + 1) * c), c * scale, c * scale);
+    }
+  }
+  ctx.strokeStyle = C.grid; ctx.fillStyle = C.muted; ctx.lineWidth = 1;
+  for (let r = 1; r <= 5; r++) {
+    ctx.beginPath(); ctx.arc(X(0), Y(0), r * scale, Math.PI, 2 * Math.PI); ctx.stroke();
+    ctx.fillText(r + ' m', X(0) + 4, Y(r) - 3);
+  }
+  ctx.beginPath(); ctx.moveTo(X(0), Y(0)); ctx.lineTo(X(0), 0); ctx.stroke();
+  const k = s.corridor;
+  ctx.strokeStyle = C.muted; dashed(ctx, true);
+  ctx.strokeRect(X(-k.half_width), Y(k.y_max), 2 * k.half_width * scale, (k.y_max - k.y_min) * scale);
+  if (s.truth) {
+    ctx.strokeStyle = C.ink; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.arc(X(0), Y(0), s.truth * scale, Math.PI, 2 * Math.PI); ctx.stroke();
+  }
+  dashed(ctx, false); ctx.lineWidth = 1;
+  ctx.fillStyle = C.ink; ctx.beginPath(); ctx.moveTo(X(0), Y(0) - 8); ctx.lineTo(X(0) - 7, Y(0) + 4); ctx.lineTo(X(0) + 7, Y(0) + 4); ctx.fill();
+
+  const f = s.radar.last;
+  if (f) {
+    const order = [0, 1, 2, 3];  // draw person points last
+    for (const kind of order) for (const [x, y, , kd] of f.points) {
+      if (kd !== kind) continue;
+      ctx.beginPath();
+      if (kd === 0) { ctx.fillStyle = '#c4c8ce'; ctx.arc(X(x), Y(y), 2, 0, 7); ctx.fill(); }
+      else if (kd === 1) { ctx.strokeStyle = '#9aa0a6'; ctx.arc(X(x), Y(y), 3.5, 0, 7); ctx.stroke(); }
+      else if (kd === 2) { ctx.fillStyle = C.ink; ctx.arc(X(x), Y(y), 3.5, 0, 7); ctx.fill(); }
+      else { ctx.fillStyle = C.radar; ctx.strokeStyle = C.ink; ctx.arc(X(x), Y(y), 6, 0, 7); ctx.fill(); ctx.stroke(); }
+    }
+    ctx.strokeStyle = C.ink; ctx.lineWidth = 2;
+    for (const [id, x, y] of f.tracks) {
+      ctx.beginPath(); ctx.moveTo(X(x) - 7, Y(y)); ctx.lineTo(X(x) + 7, Y(y)); ctx.moveTo(X(x), Y(y) - 7); ctx.lineTo(X(x), Y(y) + 7); ctx.stroke();
+      ctx.fillStyle = C.ink; ctx.fillText('T' + id, X(x) + 8, Y(y) - 6);
+    }
+    ctx.lineWidth = 1;
+    const n = f.points.filter(p => p[3] === 3).length;
+    ctx.font = '600 15px system-ui'; ctx.fillStyle = C.ink;
+    ctx.fillText(`frame ${f.frame}   ` + (f.dist == null ? '사람 없음' : `사람 ${f.dist.toFixed(2)} m (점 ${n}개)`) +
+                 (f.dist != null && s.truth ? `   오차 ${mm(f.dist - s.truth)} mm` : ''), 10, 20);
+  }
+  // legend
+  const items = [['#c4c8ce', '통로 밖'], ['#9aa0a6', '정지 반사(제외)'], [C.ink, '후보'], [C.radar, '사람으로 고른 점']];
+  ctx.font = '12px system-ui';
+  items.forEach(([col, label], i) => {
+    const y = 42 + i * 17;
+    ctx.beginPath(); ctx.arc(16, y - 4, 5, 0, 7);
+    if (i === 1) { ctx.strokeStyle = col; ctx.stroke(); } else { ctx.fillStyle = col; ctx.fill(); }
+    ctx.fillStyle = C.ink; ctx.fillText(label, 28, y);
+  });
+}
+
+function drawTof(s) {
+  const cv = $('tof'), ctx = cv.getContext('2d'), cell = 42;
+  ctx.clearRect(0, 0, cv.width, cv.height);
+  const f = s.tof.last;
+  if (!f) { ctx.fillStyle = C.muted; ctx.fillText('ToF 프레임 대기 중…', 10, 20); return; }
+  const fill = ['#ffffff', '#eceff3', '#c9d7ea', C.tof];
+  for (let i = 0; i < 64; i++) {
+    const r = Math.floor(i / 8), c = i % 8, x = c * cell, y = r * cell, st = f.state[i];
+    ctx.fillStyle = fill[st]; ctx.fillRect(x, y, cell, cell);
+    ctx.strokeStyle = C.grid; ctx.strokeRect(x + .5, y + .5, cell, cell);
+    if (f.mm[i] > 0) {
+      ctx.fillStyle = st === 3 ? '#fff' : st === 0 ? '#9aa0a6' : C.ink;
+      ctx.font = (st === 3 ? '600 ' : '') + '13px system-ui';
+      ctx.fillText((f.mm[i] / 1000).toFixed(2), x + 6, y + 19);
+      if (f.status[i] !== 5) { ctx.font = '10px system-ui'; ctx.fillText('s' + f.status[i], x + 6, y + 34); }
+    }
+  }
+}
+
+function drawStats(s) {
+  const rows = [['mmWave', C.radar, s.radar], ['ToF', C.tof, s.tof]];
+  let h = '<tr><th>센서</th><th>프레임</th><th>검출률</th><th>현재 m</th><th>평균 m</th><th>평균 오차 mm</th><th>SD mm</th><th>RMSE mm</th></tr>';
+  for (const [name, col, t] of rows) {
+    const rate = t.frames ? (100 * t.detected / t.frames).toFixed(0) + '%' : '–';
+    h += `<tr><td><span class="sw" style="background:${col}"></span>${name}</td><td>${t.frames}</td><td>${rate}</td>` +
+         `<td>${f2(t.last && t.last.dist)}</td><td>${f2(t.mean)}</td><td>${mm(t.bias)}</td>` +
+         `<td>${t.sd == null ? '–' : Math.round(t.sd * 1000)}</td><td>${t.rmse == null ? '–' : Math.round(t.rmse * 1000)}</td></tr>`;
+  }
+  $('stats').innerHTML = h;
+}
+
+function drawTimeline(s) {
+  const cv = $('timeline'), ctx = cv.getContext('2d'), W = cv.width, H = cv.height, L = 40, B = 30, T = 10;
+  ctx.clearRect(0, 0, W, H);
+  const all = [...s.radar.history, ...s.tof.history];
+  const tmax = Math.max(60, ...all.map(p => p[0])), tmin = tmax - 60;
+  const ymax = Math.max(5, (s.truth || 0) + 1);
+  const X = t => L + (t - tmin) / 60 * (W - L - 10), Y = d => H - B - d / ymax * (H - B - T);
+  ctx.font = '12px system-ui'; ctx.strokeStyle = C.grid; ctx.fillStyle = C.muted;
+  for (let d = 0; d <= ymax; d++) { ctx.beginPath(); ctx.moveTo(L, Y(d)); ctx.lineTo(W - 10, Y(d)); ctx.stroke(); ctx.fillText(d + ' m', 6, Y(d) + 4); }
+  for (let t = Math.ceil(tmin / 10) * 10; t <= tmax; t += 10) ctx.fillText(t + ' s', X(t) - 10, H - 8);
+  if (s.truth) { ctx.strokeStyle = C.ink; dashed(ctx, true); ctx.beginPath(); ctx.moveTo(L, Y(s.truth)); ctx.lineTo(W - 10, Y(s.truth)); ctx.stroke(); dashed(ctx, false); }
+  const series = [[s.tof.history, C.tof, 'sq', 6], [s.radar.history, C.radar, 'dot', 14]];
+  for (const [hist, col, shape, miss] of series) {
+    ctx.fillStyle = col; ctx.strokeStyle = col;
+    for (const [t, d] of hist) {
+      if (t < tmin) continue;
+      if (d == null) { ctx.fillRect(X(t) - .5, H - B - miss, 1.5, 6); continue; }
+      if (shape === 'sq') ctx.fillRect(X(t) - 2.5, Y(d) - 2.5, 5, 5);
+      else { ctx.beginPath(); ctx.arc(X(t), Y(d), 3.5, 0, 7); ctx.fill(); }
+    }
+  }
+  ctx.fillStyle = C.radar; ctx.beginPath(); ctx.arc(W - 170, 18, 4, 0, 7); ctx.fill();
+  ctx.fillStyle = C.ink; ctx.fillText('mmWave', W - 160, 22);
+  ctx.fillStyle = C.tof; ctx.fillRect(W - 95, 14, 8, 8);
+  ctx.fillStyle = C.ink; ctx.fillText('ToF', W - 82, 22);
+  if (s.truth) ctx.fillText('점선 = 참값', W - 50 - 120, 40);
+}
+
+async function tick() {
+  try {
+    const r = await fetch('/state', { cache: 'no-store' });
+    if (r.ok) {
+      const s = await r.json();
+      $('title').textContent = `${s.tag === 'background' ? '빈 방' : '참값 ' + s.truth.toFixed(2) + ' m'} · ${s.follow ? '녹화 중 실시간' : '녹화 파일 재생'}`;
+      drawRadar(s); drawTof(s); drawStats(s); drawTimeline(s);
+    }
+  } catch (e) { $('title').textContent = '연결 끊김 (view.py 종료?)'; }
+  setTimeout(tick, 200);
+}
+tick();
+</script>
+</body>
+</html>
