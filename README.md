@@ -1,16 +1,22 @@
 # 온디바이스 보행 보조: Rubik Pi 3 멀티모달 파이프라인
 
+<p align="center">
+  <img src="docs/figures/demo.gif" width="640" alt="Rubik Pi 3에서 실행한 웹 뷰어 화면: 왼쪽은 YOLOX 검출과 레이더 점, ToF 깊이 격자, 오른쪽은 SLM 안내와 CPU 긴급 경고 기록">
+  <br><sub>Rubik Pi 3에서 실제로 실행한 화면 (<code>python3 run.py --demo</code>의 웹 뷰어). 왼쪽은 검출과 레이더 점, ToF 깊이, 오른쪽은 SLM 안내와 CPU 긴급 경고 기록이다.</sub>
+  <br><sub>원본 화질 영상: <a href="https://youtu.be/OHHCo93A07s">YouTube</a></sub>
+</p>
+
 시각장애인 보행자에게 앞에 있는 사람과 물체가 무엇인지, 어디에 있는지, 얼마나 먼지를 짧은 문장으로 알려 주는 시스템이다.
 Rubik Pi 3(Qualcomm QCS6490) 한 대 안에서 모두 돌아가고, 클라우드는 쓰지 않는다.
 카메라, ToF, mmWave 레이더 세 가지 센서를 쓰고, NPU, GPU, CPU에 일을 나눠 맡긴다.
 
-```
-카메라 1280×720 ─▶ NPU: YOLOX-S 검출 + MiDaS 깊이 (W8A8, 공유 버퍼) ─┐
-ToF 8×8 ──────────────────────────────────────────────────────────┼─▶ CPU: 거리 정렬, 추적, 움직임 판정
-레이더 ────────────────────────────────────────────────────────────┘            │
-                                         ┌──── 가까운 위험: CPU 긴급 경고 (즉시) ◀┤
-                                         └──── 장면 JSON ─▶ GPU: Qwen3-0.6B (llama.cpp) ─▶ 안내 문장
-```
+<p align="center">
+  <img src="docs/figures/pipeline_overview.png" width="900" alt="시스템 파이프라인: 카메라 → NPU YOLOX-S, MiDaS → CPU 정렬 → Latest-only 큐 → GPU Qwen3-0.6B → 안내 문장, ToF와 레이더는 CPU 정렬로, CPU 규칙 경고는 바로 출력">
+</p>
+
+카메라 프레임(1280×720)은 NPU에서 YOLOX-S(검출)와 MiDaS(깊이)를 거친다. 두 모델 모두 W8A8이고, CPU와 NPU는 공유 버퍼를 쓴다.
+CPU는 그 결과에 ToF 8×8과 60 GHz 레이더 거리를 맞춰 붙이고, 물체를 추적해 움직임을 판단한다.
+가까운 위험은 CPU 규칙이 바로 경고한다. 일반 장면은 Latest-only 큐를 거쳐 GPU의 Qwen3-0.6B(llama.cpp)가 안내 문장으로 만든다.
 
 이 폴더 하나로 처음부터 다시 만들 수 있다. 보드의 다른 폴더나 홈 경로에 기대지 않는다.
 경로는 모두 이 폴더 기준 상대 경로다. 밖에서 가져오는 것은 공개 다운로드(모델, 데이터셋, llama.cpp)와 apt 패키지뿐이다.
@@ -41,7 +47,7 @@ ToF 8×8 ───────────────────────�
 | `pipeline/third_party/` | ToF 드라이버(ST ULD + Linux I2C 포팅), JSON 헤더. llama.cpp와 GStreamer 헤더는 세팅 때 받는다 |
 | `pipeline/viewer/` | `--demo` 웹 시각화 |
 | `pipeline/docs/` | 파이프라인 구조도 |
-| `docs/figures/` | 발표와 보고서에 쓴 실험 그래프(장치 배치, 공유 버퍼, 사람 거리)와 파이프라인 출력 예시. 그래프 스크립트의 기본 출력 위치다. 발표자료 pptx는 저장소에 넣지 않았다 |
+| `docs/figures/` | 데모 GIF(`demo.gif`), 파이프라인 그림(`pipeline_overview.png`, 발표 7쪽), 발표와 보고서에 쓴 실험 그래프(장치 배치, 공유 버퍼, 사람 거리)와 파이프라인 출력 예시. 그래프 스크립트의 기본 출력 위치다. 발표자료 pptx는 저장소에 넣지 않았다 |
 | `sensor_runtime/mmwave_experiment/` | 레이더(TI IWRL6432) UART 파서, 레이더 서버, 레이더→카메라 좌표 변환, 레이더 설정 파일. 파이프라인과 사람 거리 실험이 쓴다 |
 | `sensor_runtime/tof_experiment/` | ToF 단독 녹화 도구(`tof_stream`)와 정확도 분석 코드. 사람 거리 실험이 쓴다 |
 
