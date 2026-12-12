@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # 전체 실험: CamVid 정확도 → 영상 trial0(예측 저장) → 영상 trial1,2(지연만, 순서 섞음)
-set -uo pipefail
+set -euo pipefail
 cd "$(dirname "$0")/../seglab"
 MODELS=(ddrnet23_slim_w8a8 pidnet_w8a8 ffnet_40s_w8a8 ffnet_54s_w8a8 ffnet_78s_w8a8
         ffnet_78s_lowres_w8a8 ffnet_122ns_lowres_w8a8 segformer_base_w8a8)

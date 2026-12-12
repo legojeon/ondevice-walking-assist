@@ -44,11 +44,13 @@ METRICS = [
 ]
 
 
-def hw_max_mhz(col):
-    if col == 'gpu_max_mhz':
-        return max(int(v) for v in Path('/sys/class/kgsl/kgsl-3d0/devfreq/available_frequencies').read_text().split()) // 1_000_000
-    pol = col[:-len('_max_mhz')]
-    return int(Path(f'/sys/devices/system/cpu/cpufreq/{pol}/cpuinfo_max_freq').read_text()) // 1000
+# 측정에 사용한 Rubik Pi 3의 클럭 상한 (ENVIRONMENT.md 1장)
+RUBIK_MAX_MHZ = {
+    'policy0_max_mhz': 1958,
+    'policy4_max_mhz': 2400,
+    'policy7_max_mhz': 2707,
+    'gpu_max_mhz': 812,
+}
 
 
 def thermal_of(trial_dir):
@@ -59,9 +61,8 @@ def thermal_of(trial_dir):
     rows = [r for tc in sorted(OUT.glob('thermal*.csv')) for r in csv.DictReader(open(tc)) if t['start'] <= float(r['t']) <= t['end']]
     if not rows:
         return {}
-    caps = [c for c in rows[0] if c.endswith('_max_mhz')]
-    hw = {c: hw_max_mhz(c) for c in caps}
-    thr = any(int(r[c]) < hw[c] for r in rows for c in caps) or any(r['gpu_throttling'] not in ('0', '') for r in rows)
+    caps = RUBIK_MAX_MHZ.keys() & rows[0].keys()
+    thr = any(int(r[c]) < RUBIK_MAX_MHZ[c] for r in rows for c in caps) or any(r['gpu_throttling'] not in ('0', '') for r in rows)
     return {'thermal_cpu': max(float(r['cpu_c']) for r in rows if r['cpu_c']), 'throttled': int(thr)}
 
 
@@ -112,8 +113,13 @@ def run(cfg, trial, args):
             pr.wait()
             code = 'timeout'
     (out / 'timing.json').write_text(json.dumps({'start': t0, 'end': time.time()}))
-    if code:
-        print(f'[bench] {cfg} trial {trial} failed ({code}), see {out}/stderr.log', flush=True)
+    summary = out / 'summary.json'
+    if code or not summary.is_file():
+        summary.unlink(missing_ok=True)
+        sys.exit(f'[bench] {cfg} trial {trial} failed ({code}), see {out}/stderr.log')
+    if not json.loads(summary.read_text()).get('aligned_fps', 0) > 0:
+        summary.unlink()
+        sys.exit(f'[bench] no aligned frames, see {out}/stderr.log')
 
 
 def report(configs):

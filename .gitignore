@@ -13,6 +13,7 @@ venv/
 pipeline/models/context/
 pipeline/models/download/
 pipeline/models/slm/
+pipeline/models/manifest.generated.json
 pipeline/third_party/llama.cpp/
 pipeline/third_party/sysroot/
 pipeline/third_party/debs/
@@ -40,6 +41,10 @@ datasets/*
 # ===== 실행 결과 =====
 # 파이프라인 실행 기록 (run.py 의 run.out_dir)
 pipeline/results/
+# 새로 측정한 결과 (bench_*_mot17.sh 의 RUN_DIR 기본값)
+experiments/*/results/rerun.*/
+# README "PC에서 결과 확인" 명령의 출력 폴더
+check.*/
 # 실험 중간 산출물: 모델 출력 맵, 시각화 영상
 *.npz
 *.mp4

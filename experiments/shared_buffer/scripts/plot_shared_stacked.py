@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """공유 버퍼 사용/미사용 카메라 → 정렬 지연을 단계별로 쌓은 가로 막대 (발표용, 평균 기준).
 
-    python3 scripts/plot_shared_stacked.py [출력 파일]   (기본 docs/figures/latency_shared_buffer.png)
+    python3 scripts/plot_shared_stacked.py [출력 파일]   (기본 제출본 pipeline/presentation/assets/latency_shared_buffer.png)
 
 평균은 같은 프레임들에 대해 더하면 전체와 정확히 맞으므로 (p50 은 안 맞음) 평균을 쓴다.
 값 = MOT17-02, 04, 05, 09 회차 12번의 전체 프레임 평균 (회차별 평균을 프레임 수로 가중).
@@ -11,6 +11,7 @@
   정렬       = 카메라→정렬 − 카메라→모델 끝
 """
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -19,9 +20,9 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 
 ROOT = Path(__file__).resolve().parents[1]
-RES = ROOT / 'results' / 'shared'
+RES = Path(os.environ.get('RUN_DIR', ROOT / 'results' / 'shared'))
 OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else \
-    Path(__file__).resolve().parents[3] / 'docs' / 'figures' / 'latency_shared_buffer.png'
+    Path(__file__).resolve().parents[3] / 'pipeline' / 'presentation' / 'assets' / 'latency_shared_buffer.png'
 SEQS = ['02', '04', '05', '09']
 BARS = [('shared', 'Ours\n(shared buffers)'), ('noshared', 'No shared\nbuffers')]  # 위 → 아래
 # (이름, 색) — 복사 단계만 강조색, 나머지는 회색 단계

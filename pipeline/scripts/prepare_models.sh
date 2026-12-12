@@ -17,11 +17,13 @@ got=$(strings "$BACKEND" | grep -oE '2\.46\.0\.[0-9]{6,}' | sort -u | head -1 ||
 
 declare -A MODELS=( [ffnet]=ffnet_78s_lowres [yolox]=yolox [midas]=midas )
 mkdir -p "$ROOT/models/download" "$ROOT/models/context"
-manifest="$ROOT/models/manifest.json"; echo '{' > "$manifest.tmp"; first=1
+manifest="$ROOT/models/manifest.generated.json"; echo '{' > "$manifest.tmp"; first=1
 for key in ffnet yolox midas; do
   id=${MODELS[$key]}; name=$id-qnn_dlc-w8a8; zip="$ROOT/models/download/$name.zip"
-  [ -f "$zip" ] || curl -fsSL --retry 3 "$BASE/$id/releases/$REL/$name.zip" -o "$zip.part" && mv -f "$zip.part" "$zip" 2>/dev/null || true
-  [ -f "$zip" ] || { echo "다운로드 실패: $name"; exit 1; }
+  if [ ! -f "$zip" ]; then
+    curl -fsSL --retry 3 "$BASE/$id/releases/$REL/$name.zip" -o "$zip.part"
+    mv "$zip.part" "$zip"
+  fi
   d="$ROOT/models/download/$name"; rm -rf "$d"; mkdir -p "$d"; unzip -q -o "$zip" -d "$d"
   meta=$(find "$d" -name metadata.json | head -1); dlc=$(find "$d" -name '*.dlc' | head -1)
   out="$ROOT/models/context/$key"; mkdir -p "$out"; cp "$meta" "$out/metadata.json"

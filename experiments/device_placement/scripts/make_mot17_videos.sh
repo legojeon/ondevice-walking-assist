@@ -18,6 +18,7 @@ for seq in "$SRC"/MOT17-*-FRCNN; do
     ffmpeg -v error -y -framerate "$fps" -i "$seq/img1/%06d.jpg" \
         -vf "scale=1280:720:force_original_aspect_ratio=decrease,pad=1280:720:(ow-iw)/2:(oh-ih)/2,scale=in_range=pc:out_range=tv,format=yuv420p" \
         -c:v libx264 -crf 23 -bf 0 -g "$fps" -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv \
-        "$OUT/$name.mp4" 2> >(grep -v libOpenCL >&2)
+        "$OUT/$name.part.mp4" 2> >(grep -v libOpenCL >&2)
+    mv "$OUT/$name.part.mp4" "$OUT/$name.mp4"
     echo "$OUT/$name.mp4  ${fps} fps  $(ls "$seq/img1" | wc -l) frames"
 done

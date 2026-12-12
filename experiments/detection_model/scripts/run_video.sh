@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # MOT17 영상 지연 측정: trial0(결과 저장) → trial1,2(지연만, 모델 순서 섞음). 모델마다 별도 프로세스, 사이 5초 휴식
-set -uo pipefail
+set -euo pipefail
 cd "$(dirname "$0")/../detlab"
 MODELS=(yolov8n_w8a16 yolo11n_w8a8 yolox_s_w8a8 yolox_s_w8a16)
 filter() { grep -vE '^\s*$|<W>|<E>|rpcmem' | tail -1; }

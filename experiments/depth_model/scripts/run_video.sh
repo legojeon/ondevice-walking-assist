@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # MOT17 영상 지연 측정: trial0(결과 저장) → trial1,2(지연만, 모델 순서 섞음). 모델마다 별도 프로세스, 사이 5초 휴식
-set -uo pipefail
+set -euo pipefail
 cd "$(dirname "$0")/../depthlab"
 MODELS=(team_dav2s_w8a16 team_midas_w8a8 aihub_midas_w8a8)
 filter() { grep -vE '^\s*$|<W>|<E>|rpcmem' | tail -1; }

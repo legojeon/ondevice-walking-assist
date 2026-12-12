@@ -195,16 +195,11 @@ def coco_mirror(root):
 
 def camvid(root):
     root.mkdir(parents=True, exist_ok=True)
-    provenance_path = root/'manifest.json'
-    if provenance_path.exists():
-        revision = json.loads(provenance_path.read_text())['revision']
-    else:
-        request = urllib.request.Request('https://api.github.com/repos/alexgkendall/SegNet-Tutorial/commits/master',
-                                         headers={'User-Agent': 'visual-assist-quality-evaluation'})
-        with urllib.request.urlopen(request, timeout=30) as response:
-            revision = json.load(response)['sha']
+    revision = 'bb68b64e72cb004b3ed927fee0f5624dd8097498'
     archive_path = root/'segnet-tutorial.tar.gz'
     source = download('https://codeload.github.com/alexgkendall/SegNet-Tutorial/tar.gz/'+revision, archive_path)
+    if source['sha256'] != '03ff87863f20ff46bc7d1431ab4362c637356997b840f06382c6bb4c65d80240':
+        raise ValueError(f'CamVid archive hash mismatch: {archive_path}')
     with tarfile.open(archive_path) as archive:
         for member in archive:
             parts = Path(member.name).parts[1:]

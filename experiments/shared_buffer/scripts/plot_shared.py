@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """공유 버퍼 사용/미사용 단계별 지연 → 가로 막대 그래프 (발표용).
 
-    python3 scripts/plot_shared.py [출력 파일]   (기본 docs/figures/latency_shared_buffer_grouped.png)
+    python3 scripts/plot_shared.py [출력 파일]   (기본 제출본 pipeline/presentation/assets/latency_shared_buffer_grouped.png)
 
 값 = MOT17-02, 04, 05, 09 의 회차 12번 각각의 p50 을 모아 중앙값. 단계별 값은 서로 겹치는 구간이 있어 (YOLOX·MiDaS 가
 동시에 돌아감) 더해도 전체와 같지 않으므로 누적 막대가 아니라 단계마다 따로 놓는다. 맨 아래는 카메라 → 정렬 전체.
 """
 import json
+import os
 import statistics
 import sys
 from pathlib import Path
@@ -16,9 +17,9 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 
 ROOT = Path(__file__).resolve().parents[1]
-RES = ROOT / 'results' / 'shared'
+RES = Path(os.environ.get('RUN_DIR', ROOT / 'results' / 'shared'))
 OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else \
-    Path(__file__).resolve().parents[3] / 'docs' / 'figures' / 'latency_shared_buffer_grouped.png'
+    Path(__file__).resolve().parents[3] / 'pipeline' / 'presentation' / 'assets' / 'latency_shared_buffer_grouped.png'
 SEQS = ['02', '04', '05', '09']
 STAGES = [  # (이름, 지표 키) — 파이프라인 순서
     ('Buffer staging\n(copy, + NV12→RGB when off)', 'frame.staging_ms'),

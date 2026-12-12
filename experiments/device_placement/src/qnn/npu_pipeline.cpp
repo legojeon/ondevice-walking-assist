@@ -154,9 +154,9 @@ void NpuPipeline::prepare_view(Slot& s) {
     copies_.staging_copy_ns += uint64_t(now_ns() - t0);
     s.view = {s.nv12_copy.data(), s.nv12_copy.data() + ybytes, f.y_stride, f.uv_stride, int(f.meta.width), int(f.meta.height)};
     if (cfg_.preview) s.fo.preview = cfg_.preview->capture_if_requested(s.view);
-    s.frame.reset();  // 카메라 버퍼는 복사 직후 반환 (이후 f 는 쓰지 않는다: 크기는 s.view 에서)
+    s.frame.reset();  // 카메라 버퍼는 복사 직후 반환
     if (!cfg_.shared_buffers) {
-        s.rgb.resize(size_t(s.view.w) * s.view.h * 3);
+        s.rgb.resize(size_t(f.meta.width) * f.meta.height * 3);
         copies_.intermediate_rgb_ns += uint64_t(nv12_to_rgb(s.view, s.rgb.data()));
         copies_.intermediate_rgb_bytes += s.rgb.size();
     }

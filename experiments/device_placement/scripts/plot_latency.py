@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """MOT17 장치 배치 비교 → 발표용 지연 막대 그래프 (Only CPU, Only GPU, 기존 순).
 
-    python3 scripts/plot_latency.py [출력 폴더]   (기본 docs/figures)
+    python3 scripts/plot_latency.py [출력 폴더]   (기본 제출본 pipeline/presentation/assets)
 
 입력 fps 별로 한 장씩: 30 fps = MOT17-02, 04, 09 (회차 9번), 14 fps = MOT17-05 (회차 3번).
 발표용 간단판 latency_device.png = 30 fps 결과에서 제목·x축의 fps 표시와 상세 설명을 뺀 것.
 막대 값 = 회차별 p50 의 중앙값. 왼쪽: 카메라 → 정렬 결과(검출 + 깊이), 오른쪽: 카메라 → SLM 안내 문장 끝.
 """
 import json
+import os
 import statistics
 import sys
 from pathlib import Path
@@ -17,8 +18,8 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 
 ROOT = Path(__file__).resolve().parents[1]
-RES = ROOT / 'results' / 'mot17'
-OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parents[3] / 'docs' / 'figures'
+RES = Path(os.environ.get('RUN_DIR', ROOT / 'results' / 'mot17'))
+OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parents[3] / 'pipeline' / 'presentation' / 'assets'
 CONFIGS = [('cpu_cpu', 'Only CPU'), ('gpu_gpu', 'Only GPU'), ('npu_gpu', 'Ours (NPU + GPU)')]
 SETS = {30: ['02', '04', '09'], 14: ['05']}
 # 발표 자료(build_deck.js) 색: 강조 = accent1 파랑, 나머지 회색, 글자 = text / muted
