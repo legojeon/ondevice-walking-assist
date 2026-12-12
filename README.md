@@ -61,12 +61,28 @@ The pipeline is built and run **on the board**. A host PC is only needed for vie
 
 Run all commands on the board from the repository root. [ENVIRONMENT.md](ENVIRONMENT.md) contains the same steps with more detail.
 
-**1. System packages.** First run `install_ppa_pkgs.sh` from the [Rubik Pi setup scripts](https://github.com/rubikpi-ai/rubikpi-script/tree/ubuntu_setup). Then check that `apt-cache policy qairt-libs` shows QAIRT 2.46.0.
+**1. System packages.** First run `install_ppa_pkgs.sh` from the [Rubik Pi setup scripts](https://github.com/rubikpi-ai/rubikpi-script/tree/ubuntu_setup) to add the Qualcomm PPA. The PPA now ships QAIRT 2.49, but this project needs exactly 2.46.0. Install the 2.46 packages from the PPA's Launchpad archive and hold them; the last line should print `Version: 2.46.0-0ubuntu1~bpo24.04.1`.
+
+```bash
+(
+set -e
+V=2.46.0-0ubuntu1~bpo24.04.1
+PKGS="qairt-dsp-binaries qairt-libs qairt-headers qairt-tools libqnn-dev qnn-tools libsnpe1 libsnpe-dev snpe-tools"
+d=$(mktemp -d)
+for p in $PKGS; do
+  wget -q -P "$d" "https://launchpad.net/~ubuntu-qcom-iot/+archive/ubuntu/qcom-ppa/+files/${p}_${V}_arm64.deb"
+done
+sudo apt install -y --allow-downgrades "$d"/*.deb
+sudo apt-mark hold $PKGS
+dpkg -s qairt-libs | grep '^Version'
+)
+```
+
+Then install the remaining packages and the Python tools.
 
 ```bash
 chmod +x scripts/*.sh common/qnn_bridge/build.sh experiments/*/scripts/*.sh pipeline/scripts/*.sh
-sudo apt install qairt-libs qairt-headers qairt-tools qairt-dsp-binaries libqnn-dev qnn-tools \
-    cmake ninja-build g++ git curl wget unzip binutils psmisc opencl-headers \
+sudo apt install cmake ninja-build g++ git curl wget unzip binutils psmisc opencl-headers \
     python3-venv python3-serial python3-numpy python3-opencv ffmpeg
 python3 -m venv .venv-tools
 .venv-tools/bin/pip install -r requirements-tools.txt

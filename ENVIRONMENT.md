@@ -4,12 +4,31 @@ Baseline: QCS6490 (HTP v68), Ubuntu 24.04.5 LTS, QAIRT 2.46.0.260424121129. Run 
 
 ## 1. Packages
 
-Run `install_ppa_pkgs.sh` from the [Rubik Pi setup scripts](https://github.com/rubikpi-ai/rubikpi-script/tree/ubuntu_setup), then check with `apt-cache policy qairt-libs` that QAIRT 2.46.0 is available.
+Run `install_ppa_pkgs.sh` from the [Rubik Pi setup scripts](https://github.com/rubikpi-ai/rubikpi-script/tree/ubuntu_setup) first. It adds the Qualcomm PPA.
+
+The PPA now ships QAIRT 2.49, but the model binaries and `pipeline/scripts/prepare_models.sh` require exactly 2.46.0.260424121129. Do not install the QAIRT packages with a plain `apt install`. Instead, install the 2.46 packages from the PPA's Launchpad archive and hold them so that later upgrades leave them alone. The last line should print `Version: 2.46.0-0ubuntu1~bpo24.04.1`.
+
+```bash
+(
+set -e
+V=2.46.0-0ubuntu1~bpo24.04.1
+PKGS="qairt-dsp-binaries qairt-libs qairt-headers qairt-tools libqnn-dev qnn-tools libsnpe1 libsnpe-dev snpe-tools"
+d=$(mktemp -d)
+for p in $PKGS; do
+  wget -q -P "$d" "https://launchpad.net/~ubuntu-qcom-iot/+archive/ubuntu/qcom-ppa/+files/${p}_${V}_arm64.deb"
+done
+sudo apt install -y --allow-downgrades "$d"/*.deb
+sudo apt-mark hold $PKGS
+dpkg -s qairt-libs | grep '^Version'
+)
+```
+
+Then install the remaining packages and the Python tools.
 
 ```bash
 chmod +x scripts/*.sh common/qnn_bridge/build.sh experiments/*/scripts/*.sh pipeline/scripts/*.sh
-sudo apt install qairt-libs qairt-headers qairt-tools qairt-dsp-binaries libqnn-dev qnn-tools \
-    cmake ninja-build g++ git curl wget unzip binutils psmisc opencl-headers python3-venv python3-serial python3-numpy python3-opencv ffmpeg
+sudo apt install cmake ninja-build g++ git curl wget unzip binutils psmisc opencl-headers \
+    python3-venv python3-serial python3-numpy python3-opencv ffmpeg
 python3 -m venv .venv-tools
 .venv-tools/bin/pip install -r requirements-tools.txt
 ```
