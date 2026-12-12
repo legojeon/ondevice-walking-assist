@@ -85,10 +85,11 @@ python3 scripts/plot_shared.py <출력 png>                      # 단계별 묶
 | `scripts/bench_shared.py` | 두 방식을 번갈아 반복 실행, 온도 기록, 표 |
 | `scripts/bench_shared_mot17.sh` | MOT17 시퀀스 전체 측정 |
 | `scripts/plot_shared_stacked.py`, `scripts/plot_shared.py` | 발표용 그래프 |
-| `results/shared/MOT17-XX/<shared|noshared>/trial<N>/` | 회차별 `summary.json`, `timing.json` (회차별 원본 기록 `events.jsonl`, `stdout/stderr.log`, `config.json`은 용량 때문에 저장소에서 뺐다). 그래프 스크립트는 `summary.json`만 읽는다 |
+| `results/shared/MOT17-XX/<shared|noshared>/trial<N>/` | 회차별 `summary.json`, `timing.json` (회차별 원본 기록 `events.jsonl`, `stdout/stderr.log`, `config.json`은 `experiments/raw_logs.tar.xz`에 압축해 두었다. 저장소 맨 위에서 `tar -xJf experiments/raw_logs.tar.xz`로 풀면 이 자리에 생긴다). 그래프 스크립트는 `summary.json`만 읽는다 |
 | `results/shared/MOT17-XX/comparison.md/csv` | 시퀀스별 비교표 |
 | `results/shared/smoke_on`, `smoke_off` | 본 측정 전 동작 확인 (MOT17-09, 1회) |
 | `results/shared/thermal_all_*.csv` | 온도, 클럭 기록 |
+| `results/shared/build.log`, `unit_tests.log`, `chain.sh`, `run_resume.log`, `smoke_*.log` | 빌드, 단위 테스트, 실행 기록 (`experiments/raw_logs.tar.xz` 안) |
 
 ## 제출본에서 뺀 것
 

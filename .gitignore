@@ -44,9 +44,15 @@ pipeline/results/
 *.npz
 *.mp4
 # 측정 회차별 원본 기록 (집계 결과 summary.json, comparison.md/csv 는 저장소에 둔다)
+# (experiments/raw_logs.tar.xz 를 풀면 생기는 파일)
 experiments/*/results/**/events.jsonl
 experiments/*/results/**/stdout.log
 experiments/*/results/**/stderr.log
+experiments/device_placement/results/**/*.log
+experiments/device_placement/results/**/config.json
+experiments/shared_buffer/results/**/*.log
+experiments/shared_buffer/results/**/config.json
+experiments/shared_buffer/results/shared/chain.sh
 
 # ===== 기타 =====
 *.zip

@@ -106,7 +106,7 @@ MOT17 전에 보행 테스트 영상(`test1.mp4`)을 720p로 줄여 기존, Only
 | `scripts/fetch_tflite.sh`, `models/tflite/SHA256SUMS` | GPU/CPU 비전용 AI Hub float TFLite 받기와 sha256 |
 | `docs/NPU_SLM_HANDOFF.md` | NPU용 Qwen 번들 제작 요청서 |
 | `models/slm_npu/qwen3-0.6b/` | Genie 번들 설정, 토크나이저, SHA256SUMS |
-| `results/mot17/` | 본 측정: 시퀀스별 `<배치>/trial<N>/` (`summary.json`, `timing.json`), `comparison.md/csv`, 온도 csv (회차별 원본 기록 `events.jsonl`, `stdout/stderr.log`, `config.json`은 용량 때문에 저장소에서 뺐다). `plot_latency.py`는 `summary.json`만 읽는다. `bench_devices.py --report-only`는 SLM 판정 개수를 `events.jsonl`에서 세므로 원본 기록이 있어야 한다 |
+| `results/mot17/` | 본 측정: 시퀀스별 `<배치>/trial<N>/` (`summary.json`, `timing.json`), `comparison.md/csv`, 온도 csv (회차별 원본 기록 `events.jsonl`, `stdout/stderr.log`, `config.json`은 `experiments/raw_logs.tar.xz`에 압축해 두었다. 저장소 맨 위에서 `tar -xJf experiments/raw_logs.tar.xz`로 풀면 이 자리에 생긴다). `plot_latency.py`는 `summary.json`만 읽는다. `bench_devices.py --report-only`는 SLM 판정 개수를 `events.jsonl`에서 세므로 먼저 압축을 풀어야 한다 |
 
 배치 폴더 이름은 `<비전>_<SLM>` 형식이다: `npu_gpu`(기존), `npu_npu`, `gpu_npu`, `gpu_gpu`, `cpu_cpu`.
 

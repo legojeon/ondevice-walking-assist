@@ -76,6 +76,7 @@ ToF 8×8 ───────────────────────�
 | `scripts/prepare_quality_data.py` | CamVid, DA-2K를 고정된 리비전으로 받아 sha256 목록을 만든다 (`setup_datasets.sh`가 부름) |
 | `scripts/link_experiments.sh` | `device_placement`, `shared_buffer`가 `pipeline/`의 모델·외부 라이브러리와 `datasets/`의 영상을 쓰도록 링크를 만든다 |
 | `requirements-tools.txt` | 그래프와 DA-2K 준비에 쓰는 Python 패키지 (matplotlib, Pillow) |
+| `experiments/raw_logs.tar.xz` | 장치 배치, 공유 버퍼 실험의 회차별 원본 기록 357개 (`events.jsonl`, `stdout/stderr.log`, `config.json`, 실행 로그, 82 MB → 2.8 MB). 저장소 맨 위에서 `tar -xJf experiments/raw_logs.tar.xz`로 풀면 원래 위치에 생긴다 |
 
 ## 처음부터 재현하는 순서
 
