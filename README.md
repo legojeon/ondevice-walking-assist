@@ -134,7 +134,7 @@ All settings are in [`pipeline/configs/pipeline.json`](pipeline/configs/pipeline
 
 ## Reproducing the experiments
 
-Each experiment folder has its own README with the exact commands and the results we measured. The datasets used (CamVid, DA-2K, MOT17) are described in [DATASETS.md](DATASETS.md). The sub-folder documentation is written in Korean.
+Each experiment folder has its own README with the exact commands and the results we measured. The datasets used (CamVid, DA-2K, MOT17) are described in [DATASETS.md](DATASETS.md).
 
 | Experiment | What it compares | Setup steps |
 |---|---|---|

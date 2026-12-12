@@ -1,10 +1,10 @@
-# Rubik Pi 3 환경 설정
+# Rubik Pi 3 environment setup
 
-QCS6490(HTP v68), Ubuntu 24.04.5 LTS, QAIRT 2.46.0.260424121129 기준이다. 각 블록은 보드의 `rubikpi_walking_assist/`에서 실행한다.
+Baseline: QCS6490 (HTP v68), Ubuntu 24.04.5 LTS, QAIRT 2.46.0.260424121129. Run each block on the board from the repository root (`rubikpi_walking_assist/` in the submission package).
 
-## 1. 패키지
+## 1. Packages
 
-[보드 초기 설정](https://github.com/rubikpi-ai/rubikpi-script/tree/ubuntu_setup)의 `install_ppa_pkgs.sh`를 실행한 뒤 `apt-cache policy qairt-libs`로 QAIRT 2.46.0을 확인한다.
+Run `install_ppa_pkgs.sh` from the [Rubik Pi setup scripts](https://github.com/rubikpi-ai/rubikpi-script/tree/ubuntu_setup), then check with `apt-cache policy qairt-libs` that QAIRT 2.46.0 is available.
 
 ```bash
 chmod +x scripts/*.sh common/qnn_bridge/build.sh experiments/*/scripts/*.sh pipeline/scripts/*.sh
@@ -14,9 +14,9 @@ python3 -m venv .venv-tools
 .venv-tools/bin/pip install -r requirements-tools.txt
 ```
 
-장치 배치 비교에는 `sudo apt install libtensorflow-lite-c-qcom2`로 TFLite C 2.16.1도 설치한다. 빌드에 QAIRT의 Genie 헤더와 라이브러리가 필요하다.
+For the device placement experiment, also install TFLite C 2.16.1 with `sudo apt install libtensorflow-lite-c-qcom2`. Its build also needs the Genie headers and libraries from QAIRT.
 
-## 2. 데모와 성능 비교용 라이브러리·모델
+## 2. Libraries and models for the demo and performance experiments
 
 ```bash
 (
@@ -44,9 +44,9 @@ diff -u models/manifest.json models/manifest.generated.json
 )
 ```
 
-## 3. 센서
+## 3. Sensors
 
-ToF(VL53L7CX)는 `/dev/i2c-1`, 레이더(IWRL6432BOOST)는 USB `/dev/ttyACM0`에 연결한다. 사용자의 `i2c` 그룹 권한을 확인하고 아래 명령 후 레이더를 다시 연결한다. 실시간 데모는 CSI 카메라(IMX708)도 사용한다.
+Connect the ToF sensor (VL53L7CX) to `/dev/i2c-1` and the radar (IWRL6432BOOST) to USB `/dev/ttyACM0`. Check that your user is in the `i2c` group, run the commands below, and reconnect the radar. The live demo also uses the CSI camera (IMX708).
 
 ```bash
 sudo cp sensor_runtime/mmwave_experiment/radar-camera-fusion/78-mm-iwrl6432-xds110.rules /etc/udev/rules.d/

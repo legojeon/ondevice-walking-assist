@@ -1,8 +1,8 @@
-# NPU용 Qwen3-0.6B
+# Qwen3-0.6B on the NPU
 
-Genie 모델은 W8A16(INT8 가중치, 16비트 정수 활성값), 문맥 길이 1,024를 사용한다. 설정·토크나이저·실행 로그는 폴더에 포함된다.
+The Genie model uses W8A16 (INT8 weights, 16-bit integer activations) with a context length of 1,024. Its config, tokenizer and run logs are included in the folder.
 
-추가 두 조건을 실행하려면 [장치 배치](../README.md) 준비 후 `experiments/device_placement/models/slm_npu/qwen3-0.6b/`에 별도 파일 `qwen3_0_6b_w8a16_cl1024.bin`을 넣는다.
+To run the two extra configurations, finish the [device placement](../README.md) setup and place the separately provided `qwen3_0_6b_w8a16_cl1024.bin` in `experiments/device_placement/models/slm_npu/qwen3-0.6b/`.
 
 ```bash
 (

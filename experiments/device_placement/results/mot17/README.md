@@ -1,10 +1,10 @@
-# 장치 배치 측정값
+# Device placement measurements
 
-`MOT17-*/comparison.csv`는 시퀀스별 비교표다. 각 배치의 `trial*/summary.json`에 회차별 지연과 처리 FPS가 있다.
+`MOT17-*/comparison.csv` compares the placements for each sequence. Per-trial latency and throughput are in each placement's `trial*/summary.json`.
 
-30 fps 영상 02·04·09의 회차별 p50 9개에서 중앙값을 구했다. 14 fps 영상 05는 별도로 집계한다.
+The values below are the median of 9 per-trial p50 values from the 30 fps sequences 02, 04 and 09. Sequence 05 (14 fps) is aggregated separately.
 
-| 비전 / SLM | 입력 → 정렬 | 입력 → 안내 완료 | 처리 FPS |
+| Vision / SLM | Camera → alignment | Camera → guidance done | Throughput (FPS) |
 |---|---:|---:|---:|
 | CPU / CPU | 1,301.24 ms | 11.42 s | 1.52 |
 | GPU / GPU | 246.28 ms | 3.79 s | 6.64 |

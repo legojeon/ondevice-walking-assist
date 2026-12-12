@@ -1,27 +1,27 @@
-# 센서 도구
+# Sensor tools
 
-[환경 설정](../ENVIRONMENT.md) 1·3단계 후 최상위 폴더에서 ToF 녹화 도구를 빌드한다.
+After [environment setup](../ENVIRONMENT.md) steps 1 and 3, build the ToF recorder from the repository root.
 
 ```bash
 cmake -S sensor_runtime/tof_experiment -B sensor_runtime/tof_experiment/build
 cmake --build sensor_runtime/tof_experiment/build -j4
 ```
 
-센서 하나는 한 번에 한 프로그램에서 사용한다.
+Each sensor can be used by only one program at a time.
 
-- [사람 거리 측정](../experiments/person_distance/README.md)
-- [ToF 단독 측정](tof_experiment/accuracy/README.md)
-- [레이더 뷰어](mmwave_experiment/radar-combined/README.md)
-- [카메라·레이더 융합](mmwave_experiment/radar-camera-fusion/README.md)
+- [Person distance measurement](../experiments/person_distance/README.md)
+- [ToF-only accuracy](tof_experiment/accuracy/README.md)
+- [Radar viewer](mmwave_experiment/radar-combined/README.md)
+- [Camera–radar fusion](mmwave_experiment/radar-camera-fusion/README.md)
 
-## 폴더 구성
+## Folder structure
 
-| 경로 | 설명 |
+| Path | Contents |
 |---|---|
-| `mmwave_experiment/` | TI IWRL6432BOOST 레이더 구동 및 데이터 처리 |
-| `mmwave_experiment/pymmw-iwrl6432/` | 레이더 UART 통신, 데이터 파싱 및 센서 설정 |
-| `mmwave_experiment/radar-combined/` | 레이더 기반 사람 추적 및 정지 반사 시각화 |
-| `mmwave_experiment/radar-camera-fusion/` | 레이더와 카메라 좌표 정렬 및 객체 연결 |
-| `tof_experiment/` | VL53L7CX ToF 센서 구동 및 거리 데이터 수집 |
-| `tof_experiment/accuracy/` | ToF 거리 정확도 측정 및 분석 |
-| `tof_experiment/captures/` | ToF 녹화 데이터 저장 경로 |
+| `mmwave_experiment/` | TI IWRL6432BOOST radar driver and data processing |
+| `mmwave_experiment/pymmw-iwrl6432/` | Radar UART communication, parsing and sensor configuration |
+| `mmwave_experiment/radar-combined/` | Radar person tracking and static reflection visualization |
+| `mmwave_experiment/radar-camera-fusion/` | Radar–camera coordinate alignment and object association |
+| `tof_experiment/` | VL53L7CX ToF driver and distance data capture |
+| `tof_experiment/accuracy/` | ToF distance accuracy measurement and analysis |
+| `tof_experiment/captures/` | Storage for ToF recordings |

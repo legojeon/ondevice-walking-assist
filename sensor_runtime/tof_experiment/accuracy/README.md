@@ -1,6 +1,6 @@
-# ToF 거리 오차
+# ToF distance error
 
-[ToF 빌드](../../README.md) 후 센서 정면 1 m에 평평한 표적을 놓는다. 최상위 폴더에서 20초간 측정한다.
+After the [ToF build](../../README.md), place a flat target 1 m in front of the sensor. Measure for 20 seconds from the repository root.
 
 ```bash
 (
@@ -9,13 +9,13 @@ cd sensor_runtime/tof_experiment
 )
 ```
 
-`--truth`는 표적까지의 실제 거리(m)다. 터미널에서 요약을, `sensor_runtime/tof_experiment/frames.csv`에서 프레임별 오차를 확인한다.
+`--truth` is the true distance to the target in meters. A summary is printed to the terminal, and per-frame errors are written to `sensor_runtime/tof_experiment/frames.csv`.
 
-## 파일 구성
+## Files
 
-| 파일 | 설명 |
+| File | Contents |
 |---|---|
-| `record.py` | 기준 거리별 ToF 데이터 녹화 |
-| `run.py` | 단일 거리의 측정 오차 및 통계 분석 |
-| `sweep.py` | 여러 거리의 측정 오차 및 선형성 분석 |
-| `test_accuracy.py` | 거리 분석 기능 단위 테스트 |
+| `record.py` | Records ToF data at reference distances |
+| `run.py` | Error and statistics for a single distance |
+| `sweep.py` | Error and linearity analysis across distances |
+| `test_accuracy.py` | Unit tests for the distance analysis |

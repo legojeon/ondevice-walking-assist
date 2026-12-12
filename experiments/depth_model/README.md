@@ -1,6 +1,6 @@
-# 깊이 모델 비교
+# Depth model comparison
 
-[검출 실험](../detection_model/README.md) 후 최상위 폴더에서 실행한다. DAv2-Small과 MiDaS 두 버전의 DA-2K 정확도와 MOT17 지연을 비교한다.
+Run from the repository root after the [detection experiment](../detection_model/README.md). Compares DAv2-Small and two MiDaS builds on DA-2K accuracy and MOT17 latency.
 
 ```bash
 (
@@ -16,18 +16,18 @@ python3 analyze.py
 )
 ```
 
-결과는 `results/summary.json`에 있다. DAv2-Small은 동봉한 `depth_htp_local_w8a16.bin`을 사용하므로 AI Hub Depth Anything 변환이 실패해도 진행할 수 있다.
+Results are in `results/summary.json`. DAv2-Small uses the included `depth_htp_local_w8a16.bin`, so the experiment still runs if the AI Hub Depth Anything conversion fails.
 
-## 폴더 구성
+## Folder structure
 
-| 경로 | 설명 |
+| Path | Contents |
 |---|---|
-| `candidates_info/` | 깊이 추정 모델 후보별 사양 및 참고 자료 |
-| `depthlab/` | 모델 추론, 상대 깊이 정확도 평가 및 결과 분석 코드 |
-| `models/` | 모델별 메타데이터 및 QNN 변환 로그 |
-| `scripts/` | 모델 준비 및 영상 실험 실행 스크립트 |
-| `results/da2k/` | DA-2K 데이터셋 상대 깊이 정확도 평가 결과 |
-| `results/video/` | MOT17 영상의 모델별·회차별 추론 결과 |
-| `results/vis/` | 깊이 추정 결과 시각화 |
-| `results/summary.json` | 모델별 성능 종합 결과 |
-| `REPORT.md` | test1·test2 영상 기준 참고 보고서. MOT17 결과는 `results/summary.json` 참조 |
+| `candidates_info/` | Specifications and references for each candidate depth model |
+| `depthlab/` | Inference, relative depth accuracy evaluation and analysis code |
+| `models/` | Per-model metadata and QNN conversion logs |
+| `scripts/` | Model preparation and video experiment scripts |
+| `results/da2k/` | DA-2K relative depth accuracy results |
+| `results/video/` | MOT17 inference results per model and trial |
+| `results/vis/` | Depth visualizations |
+| `results/summary.json` | Summary of all models |
+| `REPORT.md` | Earlier report based on the test1/test2 videos (in Korean). See `results/summary.json` for the MOT17 results |

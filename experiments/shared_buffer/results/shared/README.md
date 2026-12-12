@@ -1,27 +1,27 @@
-# 공유 버퍼 측정값
+# Shared buffer measurements
 
-`MOT17-*/comparison.csv`는 회차별 p50의 중앙값을 보여 준다. 그래프는 네 영상의 `trial*/summary.json`에서 프레임 수로 가중한 평균을 사용한다.
+`MOT17-*/comparison.csv` shows the median of the per-trial p50 values. The plot uses the frame-weighted mean over `trial*/summary.json` of all four videos.
 
-| 입력 → 정렬 | 사용 | 미사용 |
+| Camera → alignment | Shared | Not shared |
 |---|---:|---:|
-| 평균 지연 | 17.32 ms | 23.44 ms |
+| Mean latency | 17.32 ms | 23.44 ms |
 
-[04 미사용 2회차](MOT17-04/noshared/trial2/summary.json)는 17.36초(521프레임)만 기록됐다. 지연 집계에는 포함하고 `timing.json`이 없어 온도·클럭 집계에서는 제외했다. 이 회차를 제외한 미사용 평균은 23.45 ms다.
+[MOT17-04, not shared, trial 2](MOT17-04/noshared/trial2/summary.json) recorded only 17.36 seconds (521 frames). It is included in the latency aggregate. It has no `timing.json`, so it is excluded from the temperature and clock aggregate. Without this trial, the not-shared mean is 23.45 ms.
 
-## 결과 폴더 구성
+## Result folder structure
 
-| 경로 | 설명 |
+| Path | Contents |
 |---|---|
-| `MOT17-02/`, `MOT17-04/`, `MOT17-05/`, `MOT17-09/` | 입력 영상별 측정 결과 |
-| `MOT17-*/shared/` | 공유 버퍼 사용 결과 |
-| `MOT17-*/noshared/` | 공유 버퍼 미사용 결과 |
-| `smoke_on/`, `smoke_off/` | 공유 버퍼 동작 확인 결과 |
+| `MOT17-02/`, `MOT17-04/`, `MOT17-05/`, `MOT17-09/` | Results for each input video |
+| `MOT17-*/shared/` | Results with shared buffers |
+| `MOT17-*/noshared/` | Results without shared buffers |
+| `smoke_on/`, `smoke_off/` | Short sanity-check runs with shared buffers on and off |
 
-각 조건의 `trial1/`–`trial3/`에는 회차별 실행 설정, 처리 기록 및 지연 통계가 저장된다.
+Each condition's `trial1/`–`trial3/` holds the run settings, processing log and latency statistics of one trial.
 
-- `summary.json` : 회차별 성능 통계
-- `events.jsonl` : 프레임별 처리 기록
-- `comparison.csv`, `comparison.md` : 영상별 공유 버퍼 성능 비교
-- `thermal*.csv` : 온도 및 클럭 측정 기록
+- `summary.json`: per-trial performance statistics
+- `events.jsonl`: per-frame processing log
+- `comparison.csv`, `comparison.md`: shared buffer comparison per video
+- `thermal*.csv`: temperature and clock records
 
-GitHub 저장소에는 `config.json`, `events.jsonl`, `stdout.log`, `stderr.log`와 실행 로그를 넣지 않고 `experiments/raw_logs.tar.xz`에 압축해 두었다. 저장소 맨 위에서 `tar -xJf experiments/raw_logs.tar.xz`로 풀면 원래 위치에 생긴다.
+In the GitHub repository, `config.json`, `events.jsonl`, `stdout.log`, `stderr.log` and the other run logs are not stored as files. They are compressed into `experiments/raw_logs.tar.xz`. Run `tar -xJf experiments/raw_logs.tar.xz` from the repository root to restore them in place.
